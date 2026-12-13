@@ -1,80 +1,246 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cricket Live Scoreboard - Clean Layout</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Live Score</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#020817;color:#fff;font-family:Arial,"Noto Sans Devanagari",sans-serif}
-body{display:flex;align-items:center;justify-content:center}
-.stage{
- width:min(100vw,177.7778vh); aspect-ratio:16/9; height:auto;
- background:linear-gradient(135deg,#071a3c,#0a397b 58%,#06132e);
- padding:1.1%; overflow:hidden; display:grid;
- grid-template-rows:17% 8% 62% 11%; gap:.65%;
- container-type:inline-size;
+body{
+  margin:0;background:#071526;color:white;
+  font-family:Arial,sans-serif;padding:16px
 }
-.top{display:grid;grid-template-columns:1fr .22fr 1fr;gap:.7%;min-height:0}
-.team{border:2px solid #f6c64a;background:linear-gradient(110deg,#0b54ad,#082653);display:grid;grid-template-columns:1fr auto;align-items:center;padding:1.4%;min-width:0}
-.team.away{background:linear-gradient(110deg,#283a51,#645020);grid-template-columns:auto 1fr}
-.teamname{font-size:clamp(12px,2.1cqw,30px);font-weight:900;color:#ffcf4a;line-height:1.1;white-space:nowrap}
-.score{font-size:clamp(22px,5cqw,72px);font-weight:1000;line-height:1.02;white-space:nowrap}
-.overs{font-size:clamp(10px,1.45cqw,21px);color:#ffdc54;font-weight:bold;line-height:1.1}
-.flag{font-size:clamp(22px,3.8cqw,54px);padding:0 .12em}
-.mid{display:flex;align-items:center;justify-content:center;font-size:clamp(18px,3.1cqw,44px);font-weight:1000}
-.status{background:#f36b16;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 1%;font-size:clamp(9px,1.35cqw,19px);font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden}
-.main{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);gap:.7%;min-height:0}
-.left{display:grid;grid-template-rows:43% 32% 25%;gap:1.1%;min-height:0;min-width:0}
-.panel{background:rgba(2,18,49,.92);border:1px solid #3475c7;min-width:0;min-height:0;overflow:hidden}
-table{border-collapse:collapse;width:100%;height:100%;table-layout:fixed}
-th{background:#ed6819;color:#fff;font-size:clamp(8px,1.25cqw,18px);padding:.35%;text-align:center;line-height:1.1}
-td{border-bottom:1px solid #3266a6;padding:.45%;font-size:clamp(9px,1.55cqw,22px);font-weight:800;text-align:center;line-height:1.1;white-space:nowrap}
-td:first-child{text-align:left;padding-left:1.5%;width:34%;white-space:normal}
-.active{border-left:6px solid #20dc40;background:#104c91}
-.bowlerhead{display:grid;grid-template-columns:1.8fr repeat(4,1fr);background:#ed6819;text-align:center;font-size:clamp(8px,1.15cqw,16px);font-weight:900;padding:.7% 0}
-.bowlerline{display:grid;grid-template-columns:1.8fr repeat(4,1fr);align-items:center;text-align:center;height:48%}
-.bowlerline div{font-size:clamp(9px,1.4cqw,20px);font-weight:800;line-height:1.08;padding:0 1%}
-.bowlerline .name{text-align:left;padding-left:2%}
-.info{display:flex;align-items:center;justify-content:space-between;gap:2%;padding:1.2%;font-size:clamp(8px,1.12cqw,16px);font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden}
-.info span{overflow:hidden;text-overflow:ellipsis}
-.right{display:grid;grid-template-rows:16% 1fr 22%;gap:1.3%;min-width:0;min-height:0}
-.crr{background:#07539c;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(12px,2.05cqw,29px);font-weight:1000;padding:1%;line-height:1.1}
-.visual{background:radial-gradient(ellipse at center,#247e45,#0a492b 65%,#062b1d);border:2px solid #e7b33a;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;overflow:hidden}
-.pitch{height:72%;width:27%;background:linear-gradient(90deg,#b77b39,#e7bd79,#a86b31);border:2px solid #f8dfa7;position:relative}
-.pitch:before,.pitch:after{content:"";position:absolute;left:10%;width:80%;height:2px;background:#fff;top:15%}
-.pitch:after{top:auto;bottom:15%}
-.circle{position:absolute;width:min(76%,36cqh);height:76%;border:2px dashed rgba(255,255,255,.75);border-radius:50%}
-.pitchlabel{position:absolute;bottom:2%;font-size:clamp(8px,1.1cqw,16px);font-weight:900;text-shadow:0 2px 5px #000;text-align:center}
-.last{background:#071b43;border:1px solid #3475c7;padding:1.5%;font-size:clamp(8px,1.1cqw,16px);font-weight:800;min-height:0}
-.balls{display:flex;gap:2%;margin-top:1.5%;justify-content:space-around}
-.ball{border-radius:50%;background:#d7e6f8;color:#071b43;width:clamp(17px,2.45cqw,35px);aspect-ratio:1;display:grid;place-items:center;font-weight:1000;font-size:clamp(8px,1.05cqw,15px)}
-.boundary{background:#1386f5;color:#fff}.wicket{background:#e52c39;color:#fff}
-.bottom{display:grid;grid-template-rows:1fr 1fr;gap:2px;min-height:0}
-.ticker,.commentary{display:flex;align-items:center;padding:0 1%;font-size:clamp(8px,1.15cqw,16px);font-weight:900;white-space:nowrap;overflow:hidden;line-height:1.1}
-.ticker{background:#063b82}.commentary{background:#a32c2c}
-.demo{position:absolute;right:1%;top:1%;background:#c32626;padding:.25% .6%;font-size:clamp(7px,.8cqw,12px);font-weight:900;border-radius:4px}
-@media (orientation:portrait){body{align-items:flex-start}.stage{width:100vw}}
+.container{max-width:1100px;margin:auto}
+.header{text-align:center;margin-bottom:18px}
+.header h1{margin:5px;color:#f8c843;font-size:30px}
+.header p{color:#b8c7d9;margin:5px}
+.live-tag{
+  display:inline-block;background:#d62828;padding:6px 13px;
+  border-radius:20px;font-size:12px;font-weight:bold
+}
+.panel{
+  background:#102944;border:1px solid #244563;
+  border-radius:14px;padding:18px;margin-bottom:15px
+}
+.match-title{text-align:center;color:#f8c843;font-size:19px;font-weight:bold}
+.status{text-align:center;color:#b8c7d9;margin:12px 0}
+.score-area{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;text-align:center;margin:22px 0
+}
+.team{
+  background:#173858;padding:18px 8px;border-radius:12px
+}
+.team-name{font-size:17px;font-weight:bold}
+.score{font-size:27px;font-weight:bold;margin-top:10px}
+.overs{font-size:13px;color:#c3d4e5;margin-top:5px}
+.details{text-align:center;color:#c3d4e5;font-size:13px;line-height:1.8}
+select,button{
+  width:100%;padding:13px;border-radius:8px;
+  border:0;font-size:15px;margin-top:8px
+}
+select{background:#fff;color:#111}
+button{background:#f8c843;color:#111;font-weight:bold;cursor:pointer}
+.small{font-size:12px;color:#aabbd0;text-align:center;margin-top:12px}
+.error{color:#ffb4b4;text-align:center}
+.footer{text-align:center;color:#8fa5bd;font-size:12px;margin-top:20px}
+@media(max-width:500px){
+  body{padding:10px}
+  .team-name{font-size:14px}
+  .score{font-size:22px}
+}
 </style>
 </head>
 <body>
-<div class="stage">
- <div class="demo">DEMO • LIVE DATA NOT CONNECTED</div>
- <div class="top">
-  <div class="team"><div><div class="teamname">INDIA</div><div class="score">21/1</div><div class="overs">3.4 OVERS</div></div><div class="flag">🇮🇳</div></div>
-  <div class="mid">VS</div>
-  <div class="team away"><div class="flag">🇱🇰</div><div><div class="teamname">SRI LANKA</div><div class="overs">BOWLING FIRST</div></div></div>
- </div>
- <div class="status">1st ODI &nbsp; • &nbsp; SAMPLE SCORECARD &nbsp; • &nbsp; TOSS: SRI LANKA CHOSE TO BOWL</div>
- <div class="main">
-  <div class="left">
-   <div class="panel"><table><thead><tr><th style="text-align:left">BATSMAN</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>S.R</th></tr></thead>
-    <tbody><tr class="active"><td>Rohit Sharma *</td><td>10</td><td>9</td><td>2</td><td>0</td><td>111.11</td></tr><tr><td>Virat Kohli</td><td>5</td><td>6</td><td>1</td><td>0</td><td>83.33</td></tr></tbody></table></div>
-   <div class="panel"><div class="bowlerhead"><span>BOWLER</span><span>OV</span><span>R</span><span>W</span><span>ECO</span></div><div class="bowlerline"><div class="name">Dilshan<br>Madushanka</div><div>1.4</div><div>7</div><div>1</div><div>4.20</div></div><div class="info"><span>PARTNERSHIP: 17 (12)</span><span>CRR: 5.73</span></div></div>
-   <div class="panel"><div class="info"><span>4s: 3</span><span>6s: 0</span><span>LAST WICKET: Shubman Gill</span></div><div class="info"><span>UPCOMING: Ishan Kishan</span><span>REVIEWS: IND 2 • SL 2</span></div></div>
+<div class="container">
+
+  <div class="header">
+    <div class="live-tag">● LIVE CRICKET</div>
+    <h1>🏏 CRICKET LIVE SCORE</h1>
+    <p>Live Matches • Upcoming Matches • Cricket Updates</p>
   </div>
-  <div class="right"><div class="crr">CURRENT RUN RATE: 5.73</div><div class="visual"><div class="circle"></div><div class="pitch"></div><div class="pitchlabel">FIELD VIEW • NO BALL TRACKING</div></div><div class="last">LAST 6 BALLS<div class="balls"><span class="ball">0</span><span class="ball boundary">4</span><span class="ball">0</span><span class="ball">1</span><span class="ball wicket">W</span><span class="ball boundary">4</span></div></div></div>
- </div>
- <div class="bottom"><div class="ticker">MATCH CENTRE • INDIA vs SRI LANKA • SAMPLE GRAPHICS • ILLUSTRATIVE SCORE ONLY</div><div class="commentary">हिंदी कमेंट्री का नमूना: बल्लेबाज ने शानदार शॉट खेला और गेंद सीमा रेखा के पार, चार रन!</div></div>
+
+  <div class="panel">
+    <label for="matchSelect">मैच चुनें:</label>
+    <select id="matchSelect">
+      <option value="">मैच लोड हो रहे हैं...</option>
+    </select>
+    <button onclick="loadMatches()">↻ स्कोर अपडेट करें</button>
+    <p class="small" id="updated">स्कोर लोड हो रहा है...</p>
+  </div>
+
+  <div class="panel">
+    <div class="match-title" id="matchName">मैच की जानकारी लोड हो रही है</div>
+    <div class="status" id="matchStatus">कृपया प्रतीक्षा करें...</div>
+
+    <div class="score-area">
+      <div class="team">
+        <div class="team-name" id="team1">टीम 1</div>
+        <div class="score" id="score1">--</div>
+        <div class="overs" id="overs1"></div>
+      </div>
+      <div class="team">
+        <div class="team-name" id="team2">टीम 2</div>
+        <div class="score" id="score2">--</div>
+        <div class="overs" id="overs2"></div>
+      </div>
+    </div>
+
+    <div class="details">
+      <div id="matchType"></div>
+      <div id="venue"></div>
+      <div id="matchDate"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="match-title">मैच अपडेट</div>
+    <p class="status" id="commentary">
+      API से उपलब्ध मैच की स्थिति यहाँ दिखाई देगी।
+    </p>
+    <p class="small">
+      यह उपलब्ध API status दिखाता है, ball-by-ball Hindi commentary नहीं।
+    </p>
+  </div>
+
+  <div class="footer">
+    Cricket Live Scoreboard
+  </div>
 </div>
-</body></html>
+
+<script>
+const API_URL =
+"https://cricket-live-api.englishspoken652.workers.dev/?endpoint=currentMatches";
+
+let matches = [];
+
+function getTeams(match) {
+  if (Array.isArray(match.teams)) return match.teams;
+  if (typeof match.name === "string" && match.name.includes(" vs ")) {
+    return match.name.split(" vs ").map(x => x.trim());
+  }
+  return ["Team 1", "Team 2"];
+}
+
+function getScoreForTeam(match, teamName) {
+  const scores = Array.isArray(match.score) ? match.score : [];
+
+  const found = scores.find(s => {
+    const inning = String(s.inning || "").toLowerCase();
+    return inning.includes(String(teamName).toLowerCase());
+  });
+
+  if (!found) return { score: "--", overs: "" };
+
+  const runs = found.r ?? 0;
+  const wickets = found.w ?? 0;
+  const overs = found.o ?? "";
+
+  return {
+    score: `${runs}/${wickets}`,
+    overs: overs !== "" ? `Overs: ${overs}` : ""
+  };
+}
+
+function showMatch(match) {
+  if (!match) return;
+
+  const teams = getTeams(match);
+  const team1 = teams[0] || "Team 1";
+  const team2 = teams[1] || "Team 2";
+
+  const s1 = getScoreForTeam(match, team1);
+  const s2 = getScoreForTeam(match, team2);
+
+  document.getElementById("matchName").textContent =
+    match.name || `${team1} vs ${team2}`;
+
+  document.getElementById("matchStatus").textContent =
+    match.status || "मैच की स्थिति उपलब्ध नहीं है";
+
+  document.getElementById("team1").textContent = team1;
+  document.getElementById("team2").textContent = team2;
+  document.getElementById("score1").textContent = s1.score;
+  document.getElementById("score2").textContent = s2.score;
+  document.getElementById("overs1").textContent = s1.overs;
+  document.getElementById("overs2").textContent = s2.overs;
+
+  document.getElementById("matchType").textContent =
+    match.matchType ? `Format: ${match.matchType}` : "";
+
+  document.getElementById("venue").textContent =
+    match.venue ? `स्थान: ${match.venue}` : "";
+
+  document.getElementById("matchDate").textContent =
+    match.date ? `तारीख: ${match.date}` : "";
+
+  document.getElementById("commentary").textContent =
+    match.status || "इस मैच का अपडेट अभी उपलब्ध नहीं है।";
+}
+
+function showError(message) {
+  document.getElementById("matchName").textContent = "मैच लोड नहीं हुआ";
+  document.getElementById("matchStatus").textContent = message;
+  document.getElementById("commentary").textContent =
+    "कृपया कुछ देर बाद फिर कोशिश करें।";
+}
+
+async function loadMatches() {
+  const updated = document.getElementById("updated");
+  updated.textContent = "मैच डेटा लोड हो रहा है...";
+
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("API connection error");
+
+    const result = await response.json();
+
+    if (!Array.isArray(result.data)) {
+      throw new Error(result.reason || result.message || "मैच डेटा उपलब्ध नहीं है");
+    }
+
+    matches = result.data;
+
+    const selector = document.getElementById("matchSelect");
+    selector.innerHTML = "";
+
+    if (matches.length === 0) {
+      selector.innerHTML = '<option value="">अभी मैच उपलब्ध नहीं है</option>';
+      showError("अभी API में कोई मैच उपलब्ध नहीं है।");
+      updated.textContent = "डेटा अपडेट नहीं हुआ";
+      return;
+    }
+
+    matches.forEach((match, index) => {
+      const option = document.createElement("option");
+      option.value = index;
+      option.textContent =
+        `${match.name || "Cricket Match"} — ${match.status || "Update unavailable"}`;
+      selector.appendChild(option);
+    });
+
+    selector.onchange = () => {
+      const selected = matches[Number(selector.value)];
+      showMatch(selected);
+    };
+
+    selector.value = "0";
+    showMatch(matches[0]);
+
+    updated.textContent =
+      "आखिरी अपडेट: " + new Date().toLocaleString("hi-IN");
+
+  } catch (error) {
+    console.error(error);
+    showError("डेटा नहीं मिल पाया। Worker URL या API response जाँचें।");
+    updated.textContent = "अपडेट असफल";
+  }
+}
+
+loadMatches();
+
+// API की free request limit बचाने के लिए 15 मिनट में एक बार refresh
+setInterval(loadMatches, 15 * 60 * 1000);
+</script>
+</body>
+</html>
