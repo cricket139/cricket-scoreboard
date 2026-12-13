@@ -6,55 +6,75 @@
 <title>Cricket Live Controller (Admin)</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#071526;color:#fff;padding:12px;padding-bottom:40px}
+body{margin:0;background:#071526;color:#fff;padding:10px;padding-bottom:40px}
 .wrap{max-width:520px;margin:auto}
-.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.top-bar h2{margin:0;color:#f8c843;font-size:18px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.top-bar h2{margin:0;color:#f8c843;font-size:17px}
 .sync-status{font-size:12px;padding:4px 10px;border-radius:12px;background:#173858;color:#8be9fd}
-.card{background:#102944;border:1px solid #244563;border-radius:12px;padding:12px;margin-bottom:12px}
+.card{background:#102944;border:1px solid #244563;border-radius:12px;padding:10px;margin-bottom:10px}
 .score-preview{text-align:center}
-.score-preview .title{font-size:13px;color:#b8c7d9}
-.score-preview .big{font-size:32px;font-weight:bold;color:#f8c843;margin:4px 0}
-.score-preview .sub{font-size:13px;color:#c3d4e5}
-.balls-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.ball{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;background:#1e3a5f;color:#fff}
-.ball.four{background:#16a34a}
-.ball.six{background:#9333ea}
-.ball.wicket{background:#dc2626}
-.ball.extra{background:#d97706}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
-button{padding:14px 8px;border:0;border-radius:10px;font-size:18px;font-weight:bold;color:#fff;cursor:pointer;background:#1e3a5f}
+.score-preview .big{font-size:30px;font-weight:bold;color:#f8c843;margin:2px 0}
+.score-preview .sub{font-size:12px;color:#c3d4e5}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:7px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:7px}
+button{padding:13px 6px;border:0;border-radius:10px;font-size:17px;font-weight:bold;color:#fff;cursor:pointer;background:#1e3a5f}
 button:active{transform:scale(0.96)}
 .btn-4{background:#16a34a}
 .btn-6{background:#9333ea}
 .btn-w{background:#dc2626}
-.btn-ex{background:#d97706;font-size:15px}
-.btn-util{background:#244563;font-size:14px;padding:11px}
-.btn-save{background:#f8c843;color:#111;width:100%;font-size:16px;padding:12px}
-.players-mini{font-size:13px;line-height:1.7;color:#e2ecf5}
+.btn-ex{background:#d97706;font-size:14px}
+.btn-util{background:#244563;font-size:13px;padding:10px}
+.btn-save{background:#f8c843;color:#111;width:100%;font-size:15px;padding:12px}
+.players-mini{font-size:12.5px;line-height:1.65;color:#e2ecf5}
 .players-mini b{color:#f8c843}
-label{display:block;font-size:12px;color:#b8c7d9;margin-top:8px;margin-bottom:3px}
-input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #2b547e;background:#0a1d33;color:#fff;font-size:14px}
-summary{cursor:pointer;font-weight:bold;color:#f8c843;font-size:15px}
+label{display:block;font-size:11.5px;color:#b8c7d9;margin-top:6px;margin-bottom:2px}
+input,select{width:100%;padding:9px;border-radius:8px;border:1px solid #2b547e;background:#0a1d33;color:#fff;font-size:13.5px}
+summary{cursor:pointer;font-weight:bold;color:#f8c843;font-size:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top-bar">
-    <h2>🏏 LIVE CONTROLLER</h2>
+    <h2>🏏 TV LIVE CONTROLLER</h2>
     <span class="sync-status" id="syncStatus">Ready</span>
   </div>
 
   <div class="card score-preview">
-    <div class="title" id="pTitle">IND vs SL • LIVE</div>
     <div class="big" id="pScore">IND 0/0 (0.0)</div>
     <div class="sub" id="pSub">CRR: 0.00</div>
-    <div class="balls-row" id="pBalls"></div>
   </div>
 
   <div class="card players-mini" id="pPlayers">Loading...</div>
 
+  <!-- SHOT & PITCH SELECTOR -->
+  <div class="card">
+    <div class="grid-2" style="margin-bottom:0">
+      <div>
+        <label style="margin-top:0">Shot Direction (Wagon Wheel)</label>
+        <select id="selZone">
+          <option value="DEEP POINT">DEEP POINT</option>
+          <option value="COVER">COVER</option>
+          <option value="LONG OFF">LONG OFF</option>
+          <option value="STRAIGHT">STRAIGHT</option>
+          <option value="LONG ON">LONG ON</option>
+          <option value="DEEP MID WICKET">DEEP MID WICKET</option>
+          <option value="SQUARE LEG">SQUARE LEG</option>
+          <option value="FINE LEG">FINE LEG</option>
+          <option value="THIRD MAN">THIRD MAN</option>
+        </select>
+      </div>
+      <div>
+        <label style="margin-top:0">Ball Length (Pitch Map)</label>
+        <select id="selLength">
+          <option value="GOOD">GOOD LENGTH</option>
+          <option value="FULL">FULL LENGTH</option>
+          <option value="SHORT">SHORT BALL</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCORING BUTTONS -->
   <div class="card">
     <div class="grid-3">
       <button onclick="addBall(0)">0</button>
@@ -69,37 +89,68 @@ summary{cursor:pointer;font-weight:bold;color:#f8c843;font-size:15px}
       <button class="btn-ex" onclick="addExtra('WD')">WIDE +1</button>
       <button class="btn-ex" onclick="addExtra('NB')">NO BALL +1</button>
     </div>
-    <div class="grid-3">
+    <div class="grid-3" style="margin-bottom:0">
       <button class="btn-util" onclick="swapStrike()">⇄ Swap Strike</button>
       <button class="btn-util" onclick="changeBowler()">⚾ New Bowler</button>
       <button class="btn-util" onclick="undoBall()">↩ UNDO</button>
     </div>
   </div>
 
+  <!-- FULL MANUAL SETUP -->
   <div class="card">
-    <details>
-      <summary>⚙️ Match Setup & Players (Click karein)</summary>
+    <details open>
+      <summary>⚙️ Match &amp; Players Manual Setup</summary>
       <label>Admin PIN (Default: 1234)</label>
       <input id="pinInput" type="password" value="1234">
-      <label>Match Title</label>
-      <input id="inTitle" value="IND vs SL • 1st ODI">
+
+      <div class="grid-3">
+        <div><label>Runs</label><input id="inRuns" type="number" value="0"></div>
+        <div><label>Wickets</label><input id="inWickets" type="number" value="0"></div>
+        <div><label>Overs (e.g. 4.1)</label><input id="inOvers" type="text" value="0.0"></div>
+      </div>
+
       <div class="grid-2">
-        <div><label>Batting Team</label><input id="inBatTeam" value="IND"></div>
+        <div><label>Batting Team (IND/SL)</label><input id="inBatTeam" value="IND"></div>
         <div><label>Bowling Team</label><input id="inBowlTeam" value="SL"></div>
       </div>
+
       <div class="grid-2">
         <div><label>Target (0 = 1st Inn)</label><input id="inTarget" type="number" value="0"></div>
-        <div><label>Total Overs</label><input id="inMaxOvers" type="number" value="20"></div>
+        <div><label>Total Overs</label><input id="inMaxOvers" type="number" value="50"></div>
       </div>
+
+      <label>Striker Name &amp; Runs / Balls / 4s / 6s</label>
+      <input id="inStriker" value="Rohit Sharma">
       <div class="grid-2">
-        <div><label>Striker</label><input id="inStriker" value="Rohit Sharma"></div>
-        <div><label>Non-Striker</label><input id="inNonStriker" value="Shubman Gill"></div>
+        <div><label>Striker Runs</label><input id="inSR" type="number" value="0"></div>
+        <div><label>Striker Balls</label><input id="inSB" type="number" value="0"></div>
       </div>
-      <label>Current Bowler</label>
-      <input id="inBowler" value="J. Bumrah">
-      <label>Match Status / Note</label>
-      <input id="inStatus" value="India won the toss and elected to bat">
-      <div style="margin-top:12px" class="grid-2">
+
+      <label>Non-Striker Name &amp; Runs / Balls</label>
+      <input id="inNonStriker" value="Virat Kohli">
+      <div class="grid-2">
+        <div><label>Non-Striker Runs</label><input id="inNSR" type="number" value="0"></div>
+        <div><label>Non-Striker Balls</label><input id="inNSB" type="number" value="0"></div>
+      </div>
+
+      <label>Bowler Name &amp; Style</label>
+      <div class="grid-2">
+        <input id="inBowler" value="A. Fernando">
+        <input id="inBowlStyle" value="RIGHT ARM FAST">
+      </div>
+      <div class="grid-3">
+        <div><label>Bowl Overs</label><input id="inBwOv" type="text" value="0.0"></div>
+        <div><label>Bowl Runs</label><input id="inBwR" type="number" value="0"></div>
+        <div><label>Bowl Wkts</label><input id="inBwW" type="number" value="0"></div>
+      </div>
+
+      <label>Last Wicket Text</label>
+      <input id="inLastWkt" value="Shubman Gill 2 (7)">
+
+      <label>Bottom Scrolling Ticker</label>
+      <input id="inTicker" value="SUBSCRIBE CHANNEL • INDIA vs SRI LANKA LIVE">
+
+      <div style="margin-top:10px" class="grid-2">
         <button class="btn-save" onclick="applySetup()">✔ Save Setup</button>
         <button class="btn-w" style="font-size:14px;padding:12px" onclick="resetMatch()">🗑 New Match</button>
       </div>
@@ -111,32 +162,67 @@ summary{cursor:pointer;font-weight:bold;color:#f8c843;font-size:15px}
 const API_URL = "https://cricket-live-api.englishspoken652.workers.dev/?endpoint=liveState";
 let historyStack = [];
 let state = {
-  title: "IND vs SL • 1st ODI", batTeam: "IND", bowlTeam: "SL",
-  runs: 0, wickets: 0, balls: 0, target: 0, maxOvers: 20, status: "Match Live",
+  eventId: 1, lastEventText: "LIVE", shotZone: "DEEP POINT", ballLength: "GOOD", bowlStyle: "RIGHT ARM FAST",
+  batTeam: "IND", bowlTeam: "SL", runs: 0, wickets: 0, balls: 0, target: 0, maxOvers: 50,
   striker: { name: "Rohit Sharma", r: 0, b: 0, fours: 0, sixes: 0 },
-  nonStriker: { name: "Shubman Gill", r: 0, b: 0, fours: 0, sixes: 0 },
-  bowler: { name: "J. Bumrah", balls: 0, r: 0, w: 0 }, recentBalls: []
+  nonStriker: { name: "Virat Kohli", r: 0, b: 0, fours: 0, sixes: 0 },
+  bowler: { name: "A. Fernando", balls: 0, r: 0, w: 0 },
+  lastWicket: "Shubman Gill 2 (7)",
+  tickerText: "SUBSCRIBE CHANNEL • INDIA vs SRI LANKA LIVE",
+  recentBalls: [], oversHistory: []
 };
-function formatOvers(b){ return Math.floor(b/6) + "." + (b%6); }
-function saveHistory(){ historyStack.push(JSON.stringify(state)); if(historyStack.length>20) historyStack.shift(); }
-function render(){
-  const ov = formatOvers(state.balls);
-  const crr = state.balls>0 ? ((state.runs/state.balls)*6).toFixed(2) : "0.00";
-  document.getElementById("pTitle").textContent = state.title;
-  document.getElementById("pScore").textContent = `${state.batTeam} ${state.runs}/${state.wickets} (${ov})`;
-  let sub = `CRR: ${crr}`;
-  if(state.target>0){ sub += ` • Need ${Math.max(0,state.target-state.runs)} in ${Math.max(0,(state.maxOvers*6)-state.balls)} balls`; }
-  document.getElementById("pSub").textContent = sub;
-  const ballsEl = document.getElementById("pBalls"); ballsEl.innerHTML = "";
-  state.recentBalls.slice(-10).forEach(b=>{
-    const d = document.createElement("div"); d.className = "ball";
-    if(b==="4") d.classList.add("four"); else if(b==="6") d.classList.add("six");
-    else if(b==="W") d.classList.add("wicket"); else if(b.includes("WD")||b.includes("NB")) d.classList.add("extra");
-    d.textContent = b; ballsEl.appendChild(d);
-  });
-  const s=state.striker, ns=state.nonStriker, bw=state.bowler;
-  document.getElementById("pPlayers").innerHTML = `🏏 <b>${s.name}*</b>: ${s.r} (${s.b}) [4s:${s.fours}, 6s:${s.sixes}]<br>🏏 ${ns.name}: ${ns.r} (${ns.b}) [4s:${ns.fours}, 6s:${ns.sixes}]<br>⚾ <b>${bw.name}</b>: ${formatOvers(bw.balls)} - ${bw.r} - ${bw.w}`;
+
+function fmtOv(b){ return Math.floor(b/6) + "." + (b%6); }
+function parseOv(str){
+  const p = String(str||"0").trim().split(".");
+  return ((parseInt(p[0],10)||0)*6) + Math.min(parseInt(p[1],10)||0, 5);
 }
+function saveHistory(){ historyStack.push(JSON.stringify(state)); if(historyStack.length>20) historyStack.shift(); }
+
+function pushOverBall(ovNum, label){
+  if(!state.oversHistory) state.oversHistory = [];
+  let lastOv = state.oversHistory[state.oversHistory.length - 1];
+  if(!lastOv || lastOv.ov !== ovNum){
+    lastOv = { ov: ovNum, balls: [] };
+    state.oversHistory.push(lastOv);
+  }
+  lastOv.balls.push(label);
+  if(state.oversHistory.length > 4) state.oversHistory.shift();
+}
+
+function syncInputs(){
+  document.getElementById("inRuns").value = state.runs || 0;
+  document.getElementById("inWickets").value = state.wickets || 0;
+  document.getElementById("inOvers").value = fmtOv(state.balls || 0);
+  document.getElementById("inBatTeam").value = state.batTeam || "IND";
+  document.getElementById("inBowlTeam").value = state.bowlTeam || "SL";
+  document.getElementById("inTarget").value = state.target || 0;
+  document.getElementById("inMaxOvers").value = state.maxOvers || 50;
+  document.getElementById("inStriker").value = state.striker?.name || "";
+  document.getElementById("inSR").value = state.striker?.r || 0;
+  document.getElementById("inSB").value = state.striker?.b || 0;
+  document.getElementById("inNonStriker").value = state.nonStriker?.name || "";
+  document.getElementById("inNSR").value = state.nonStriker?.r || 0;
+  document.getElementById("inNSB").value = state.nonStriker?.b || 0;
+  document.getElementById("inBowler").value = state.bowler?.name || "";
+  document.getElementById("inBowlStyle").value = state.bowlStyle || "RIGHT ARM FAST";
+  document.getElementById("inBwOv").value = fmtOv(state.bowler?.balls || 0);
+  document.getElementById("inBwR").value = state.bowler?.r || 0;
+  document.getElementById("inBwW").value = state.bowler?.w || 0;
+  document.getElementById("inLastWkt").value = state.lastWicket || "";
+  document.getElementById("inTicker").value = state.tickerText || "";
+}
+
+function render(){
+  const ov = fmtOv(state.balls);
+  const crr = state.balls>0 ? ((state.runs/state.balls)*6).toFixed(2) : "0.00";
+  document.getElementById("pScore").textContent = `${state.batTeam} ${state.runs}/${state.wickets} (${ov})`;
+  document.getElementById("pSub").textContent = `CRR: ${crr}` + (state.target>0 ? ` • Target: ${state.target}` : "");
+  const s=state.striker, ns=state.nonStriker, bw=state.bowler;
+  document.getElementById("pPlayers").innerHTML =
+    `🏏 <b>${s.name}*</b>: ${s.r} (${s.b}) &nbsp;|&nbsp; 🏏 ${ns.name}: ${ns.r} (${ns.b})<br>⚾ <b>${bw.name}</b>: ${fmtOv(bw.balls)} - ${bw.r} - ${bw.w}`;
+}
+
 async function syncToServer(){
   const el = document.getElementById("syncStatus"); el.textContent = "Saving...";
   const pin = document.getElementById("pinInput").value.trim();
@@ -147,64 +233,106 @@ async function syncToServer(){
     else { el.textContent=json.message||"Error!"; el.style.color="#f87171"; }
   }catch(e){ el.textContent="Network Error!"; el.style.color="#f87171"; }
 }
+
+function captureSelects(evLabel){
+  state.eventId = Date.now();
+  state.lastEventText = evLabel;
+  state.shotZone = document.getElementById("selZone").value;
+  state.ballLength = document.getElementById("selLength").value;
+}
+
 function addBall(run){
-  saveHistory(); state.runs+=run; state.balls+=1; state.striker.r+=run; state.striker.b+=1;
-  if(run===4) state.striker.fours+=1; if(run===6) state.striker.sixes+=1;
-  state.bowler.balls+=1; state.bowler.r+=run; state.recentBalls.push(String(run));
-  if(run%2===1) swapStrikeInternal(); if(state.balls%6===0) swapStrikeInternal();
-  render(); syncToServer();
+  saveHistory();
+  const ovNum = Math.floor(state.balls / 6) + 1;
+  state.runs += run; state.balls += 1;
+  state.striker.r += run; state.striker.b += 1;
+  if(run===4) state.striker.fours += 1;
+  if(run===6) state.striker.sixes += 1;
+  state.bowler.balls += 1; state.bowler.r += run;
+  state.recentBalls.push(String(run));
+  pushOverBall(ovNum, String(run));
+  captureSelects(String(run));
+  if(run%2===1) swapStrikeInternal();
+  if(state.balls%6===0) swapStrikeInternal();
+  syncInputs(); render(); syncToServer();
 }
-function addExtra(type){ saveHistory(); state.runs+=1; state.bowler.r+=1; state.recentBalls.push(type); render(); syncToServer(); }
+
+function addExtra(type){
+  saveHistory();
+  const ovNum = Math.floor(state.balls / 6) + 1;
+  state.runs += 1; state.bowler.r += 1;
+  state.recentBalls.push(type);
+  pushOverBall(ovNum, type);
+  captureSelects(type);
+  syncInputs(); render(); syncToServer();
+}
+
 function addWicket(){
-  const n = prompt("Out! Naye Batsman ka naam likhein:", "New Batsman"); if(n===null) return;
-  saveHistory(); state.wickets+=1; state.balls+=1; state.bowler.balls+=1; state.bowler.w+=1; state.recentBalls.push("W");
+  const n = prompt("Out! Naye Batsman ka naam likhein:", "New Batsman");
+  if(n===null) return;
+  saveHistory();
+  const ovNum = Math.floor(state.balls / 6) + 1;
+  state.lastWicket = `${state.striker.name} ${state.striker.r} (${state.striker.b + 1})`;
+  state.wickets += 1; state.balls += 1;
+  state.bowler.balls += 1; state.bowler.w += 1;
+  state.recentBalls.push("W");
+  pushOverBall(ovNum, "W");
+  captureSelects("W");
   state.striker = { name:n.trim()||"Batsman", r:0, b:0, fours:0, sixes:0 };
-  if(state.balls%6===0) swapStrikeInternal(); render(); syncToServer();
+  if(state.balls%6===0) swapStrikeInternal();
+  syncInputs(); render(); syncToServer();
 }
+
 function swapStrikeInternal(){ const t=state.striker; state.striker=state.nonStriker; state.nonStriker=t; }
-function swapStrike(){ saveHistory(); swapStrikeInternal(); render(); syncToServer(); }
+function swapStrike(){ saveHistory(); swapStrikeInternal(); syncInputs(); render(); syncToServer(); }
 function changeBowler(){
   const n = prompt("Naye Bowler ka naam likhein:", state.bowler.name); if(!n) return;
-  saveHistory(); state.bowler={ name:n.trim(), balls:0, r:0, w:0 }; render(); syncToServer();
+  saveHistory(); state.bowler={ name:n.trim(), balls:0, r:0, w:0 }; syncInputs(); render(); syncToServer();
 }
-function undoBall(){ if(!historyStack.length) return alert("Undo ke liye kuch nahi hai!"); state=JSON.parse(historyStack.pop()); render(); syncToServer(); }
+function undoBall(){ if(!historyStack.length) return alert("Undo ke liye kuch nahi hai!"); state=JSON.parse(historyStack.pop()); syncInputs(); render(); syncToServer(); }
+
 function applySetup(){
   saveHistory();
-  state.title=document.getElementById("inTitle").value.trim();
-  state.batTeam=document.getElementById("inBatTeam").value.trim();
-  state.bowlTeam=document.getElementById("inBowlTeam").value.trim();
-  state.target=Number(document.getElementById("inTarget").value)||0;
-  state.maxOvers=Number(document.getElementById("inMaxOvers").value)||20;
-  state.striker.name=document.getElementById("inStriker").value.trim();
-  state.nonStriker.name=document.getElementById("inNonStriker").value.trim();
-  state.bowler.name=document.getElementById("inBowler").value.trim();
-  state.status=document.getElementById("inStatus").value.trim();
+  state.runs = Number(document.getElementById("inRuns").value)||0;
+  state.wickets = Number(document.getElementById("inWickets").value)||0;
+  state.balls = parseOv(document.getElementById("inOvers").value);
+  state.batTeam = document.getElementById("inBatTeam").value.trim().toUpperCase()||"IND";
+  state.bowlTeam = document.getElementById("inBowlTeam").value.trim().toUpperCase()||"SL";
+  state.target = Number(document.getElementById("inTarget").value)||0;
+  state.maxOvers = Number(document.getElementById("inMaxOvers").value)||50;
+  state.striker.name = document.getElementById("inStriker").value.trim();
+  state.striker.r = Number(document.getElementById("inSR").value)||0;
+  state.striker.b = Number(document.getElementById("inSB").value)||0;
+  state.nonStriker.name = document.getElementById("inNonStriker").value.trim();
+  state.nonStriker.r = Number(document.getElementById("inNSR").value)||0;
+  state.nonStriker.b = Number(document.getElementById("inNSB").value)||0;
+  state.bowler.name = document.getElementById("inBowler").value.trim();
+  state.bowlStyle = document.getElementById("inBowlStyle").value.trim();
+  state.bowler.balls = parseOv(document.getElementById("inBwOv").value);
+  state.bowler.r = Number(document.getElementById("inBwR").value)||0;
+  state.bowler.w = Number(document.getElementById("inBwW").value)||0;
+  state.lastWicket = document.getElementById("inLastWkt").value.trim();
+  state.tickerText = document.getElementById("inTicker").value.trim();
+  state.shotZone = document.getElementById("selZone").value;
+  state.ballLength = document.getElementById("selLength").value;
   render(); syncToServer();
 }
+
 function resetMatch(){
   if(!confirm("Naya match (0/0) shuru karein?")) return;
-  saveHistory(); state.runs=0; state.wickets=0; state.balls=0; state.recentBalls=[];
+  saveHistory(); state.runs=0; state.wickets=0; state.balls=0; state.recentBalls=[]; state.oversHistory=[];
   state.striker.r=0; state.striker.b=0; state.striker.fours=0; state.striker.sixes=0;
   state.nonStriker.r=0; state.nonStriker.b=0; state.nonStriker.fours=0; state.nonStriker.sixes=0;
-  state.bowler.balls=0; state.bowler.r=0; state.bowler.w=0; applySetup();
+  state.bowler.balls=0; state.bowler.r=0; state.bowler.w=0; state.lastEventText="LIVE";
+  syncInputs(); render(); syncToServer();
 }
+
 async function loadInitial(){
   try{
     const res = await fetch(API_URL); const json = await res.json();
-    if(json.status==="success" && json.data){
-      state = json.data;
-      document.getElementById("inTitle").value=state.title||"";
-      document.getElementById("inBatTeam").value=state.batTeam||"";
-      document.getElementById("inBowlTeam").value=state.bowlTeam||"";
-      document.getElementById("inTarget").value=state.target||0;
-      document.getElementById("inMaxOvers").value=state.maxOvers||20;
-      document.getElementById("inStriker").value=state.striker?.name||"";
-      document.getElementById("inNonStriker").value=state.nonStriker?.name||"";
-      document.getElementById("inBowler").value=state.bowler?.name||"";
-      document.getElementById("inStatus").value=state.status||"";
-    }
+    if(json.status==="success" && json.data) state = json.data;
   }catch(e){}
-  render();
+  syncInputs(); render();
 }
 loadInitial();
 </script>
