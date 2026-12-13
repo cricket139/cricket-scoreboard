@@ -1,1 +1,232 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Cricket TV Scoreboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{
+  background:#061222;color:#fff;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;padding:14px
+}
+.board{
+  width:100%;max-width:960px;background:linear-gradient(145deg,#0c223d,#08172b);
+  border:2px solid #264d77;border-radius:18px;overflow:hidden;
+  box-shadow:0 12px 35px rgba(0,0,0,0.6)
+}
+.top-strip{
+  background:linear-gradient(90deg,#102f52,#184270);
+  padding:10px 18px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid #2a5585
+}
+.live-pill{
+  background:#dc2626;color:#fff;font-size:12px;font-weight:bold;
+  padding:4px 12px;border-radius:20px;letter-spacing:.8px;
+  display:inline-flex;align-items:center;gap:6px
+}
+.dot{width:8px;height:8px;background:#fff;border-radius:50%;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.match-title{font-size:15px;font-weight:bold;color:#f8c843;text-align:right}
+
+.main-score{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  padding:20px 22px;background:linear-gradient(90deg,#0f2b4c 0%,#143963 60%,#1c3f63 100%);
+  gap:14px
+}
+.team-box{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.team-name{font-size:32px;font-weight:900;color:#fff;letter-spacing:1px}
+.score-big{font-size:44px;font-weight:900;color:#f8c843}
+.overs-big{font-size:20px;color:#cbd5e1;font-weight:600}
+.vs-text{font-size:18px;color:#94a3b8;font-weight:bold}
+
+.rates-box{display:flex;gap:16px;text-align:center}
+.rate-item{
+  background:rgba(0,0,0,0.3);border:1px solid #2b547e;
+  padding:8px 14px;border-radius:10px;min-width:85px
+}
+.rate-label{font-size:11px;color:#94a3b8;font-weight:bold}
+.rate-val{font-size:20px;font-weight:800;color:#38bdf8;margin-top:2px}
+
+.balls-strip{
+  background:#091a30;padding:12px 20px;border-top:1px solid #1e3d61;
+  border-bottom:1px solid #1e3d61;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:10px
+}
+.balls-label{font-size:12px;color:#94a3b8;font-weight:bold;letter-spacing:.5px}
+.balls-list{display:flex;gap:8px;flex-wrap:wrap}
+.ball{
+  width:34px;height:34px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:13px;font-weight:bold;
+  background:#1e3a5f;color:#fff;border:1px solid #335c8d
+}
+.ball.four{background:#16a34a;border-color:#4ade80}
+.ball.six{background:#9333ea;border-color:#c084fc}
+.ball.wicket{background:#dc2626;border-color:#f87171}
+.ball.extra{background:#d97706;border-color:#fbbf24}
+
+.stats-grid{
+  display:grid;grid-template-columns:1.4fr 1fr;gap:14px;padding:16px 20px
+}
+.box{
+  background:#0d233d;border:1px solid #21446b;border-radius:12px;padding:12px 14px
+}
+.box-title{
+  font-size:12px;color:#f8c843;font-weight:bold;text-transform:uppercase;
+  margin-bottom:8px;letter-spacing:.6px
+}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:right;color:#94a3b8;font-size:11px;padding-bottom:6px}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:5px 0;border-top:1px solid rgba(255,255,255,0.06)}
+.striker-name{color:#f8c843;font-weight:bold}
+.bowler-row{font-size:16px;font-weight:bold;color:#fff;margin-top:4px}
+.bowler-sub{font-size:13px;color:#8be9fd;margin-top:6px}
+
+.bottom-bar{
+  background:#102a47;padding:10px 20px;text-align:center;
+  font-size:14px;font-weight:600;color:#e2e8f0;border-top:1px solid #244b75
+}
+
+@media(max-width:680px){
+  .stats-grid{grid-template-columns:1fr}
+  .team-name{font-size:24px}
+  .score-big{font-size:32px}
+  .overs-big{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="top-strip">
+    <div class="live-pill"><span class="dot"></span> LIVE</div>
+    <div class="match-title" id="mTitle">CRICKET LIVE SCOREBOARD</div>
+  </div>
+
+  <div class="main-score">
+    <div class="team-box">
+      <span class="team-name" id="batTeam">IND</span>
+      <span class="score-big" id="mainScore">0/0</span>
+      <span class="overs-big" id="mainOvers">(0.0)</span>
+      <span class="vs-text" id="vsTeam">vs SL</span>
+    </div>
+    <div class="rates-box">
+      <div class="rate-item">
+        <div class="rate-label">CRR</div>
+        <div class="rate-val" id="crrVal">0.00</div>
+      </div>
+      <div class="rate-item" id="targetBox" style="display:none">
+        <div class="rate-label">TARGET</div>
+        <div class="rate-val" style="color:#f8c843" id="targetVal">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="balls-strip">
+    <div class="balls-label">RECENT BALLS</div>
+    <div class="balls-list" id="ballsList"></div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="box">
+      <div class="box-title">🏏 Batting</div>
+      <table>
+        <thead>
+          <tr><th>BATSMAN</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
+        </thead>
+        <tbody id="batBody"></tbody>
+      </table>
+    </div>
+    <div class="box">
+      <div class="box-title">⚾ Bowling</div>
+      <div class="bowler-row" id="bowlName">--</div>
+      <div class="bowler-sub" id="bowlStats">0.0 Ov • 0 Runs • 0 Wkts • Econ: 0.00</div>
+    </div>
+  </div>
+
+  <div class="bottom-bar" id="statusBar">Waiting for live match update...</div>
+</div>
+
+<script>
+const API_URL = "https://cricket-live-api.englishspoken652.workers.dev/?endpoint=liveState";
+
+function fmtOv(b){ return Math.floor(b/6) + "." + (b%6); }
+function calcSR(r,b){ return b > 0 ? ((r/b)*100).toFixed(1) : "0.0"; }
+function calcEcon(r,b){ return b > 0 ? ((r/b)*6).toFixed(2) : "0.00"; }
+
+function renderScoreboard(d){
+  if(!d) return;
+  document.getElementById("mTitle").textContent = d.title || "LIVE CRICKET";
+  document.getElementById("batTeam").textContent = d.batTeam || "TEAM";
+  document.getElementById("vsTeam").textContent = d.bowlTeam ? `vs ${d.bowlTeam}` : "";
+  document.getElementById("mainScore").textContent = `${d.runs ?? 0}/${d.wickets ?? 0}`;
+  document.getElementById("mainOvers").textContent = `(${fmtOv(d.balls ?? 0)})`;
+
+  const crr = d.balls > 0 ? ((d.runs / d.balls) * 6).toFixed(2) : "0.00";
+  document.getElementById("crrVal").textContent = crr;
+
+  const tBox = document.getElementById("targetBox");
+  let statusText = d.status || "Match Live";
+  if(d.target && d.target > 0){
+    tBox.style.display = "block";
+    document.getElementById("targetVal").textContent = d.target;
+    const need = Math.max(0, d.target - d.runs);
+    const remBalls = Math.max(0, ((d.maxOvers || 20) * 6) - d.balls);
+    const rrr = remBalls > 0 ? ((need / remBalls) * 6).toFixed(2) : "0.00";
+    statusText = `${d.batTeam} need ${need} runs in ${remBalls} balls • RRR: ${rrr}`;
+  } else {
+    tBox.style.display = "none";
+  }
+  document.getElementById("statusBar").textContent = statusText;
+
+  // Recent Balls
+  const bList = document.getElementById("ballsList");
+  bList.innerHTML = "";
+  (d.recentBalls || []).slice(-10).forEach(b => {
+    const el = document.createElement("div");
+    el.className = "ball";
+    if(b === "4") el.classList.add("four");
+    else if(b === "6") el.classList.add("six");
+    else if(b === "W") el.classList.add("wicket");
+    else if(b.includes("WD") || b.includes("NB")) el.classList.add("extra");
+    el.textContent = b;
+    bList.appendChild(el);
+  });
+
+  // Batsmen Table
+  const s = d.striker || {name:"Batsman 1",r:0,b:0,fours:0,sixes:0};
+  const ns = d.nonStriker || {name:"Batsman 2",r:0,b:0,fours:0,sixes:0};
+  document.getElementById("batBody").innerHTML = `
+    <tr>
+      <td class="striker-name">${s.name} *</td>
+      <td><b>${s.r}</b></td><td>${s.b}</td><td>${s.fours}</td><td>${s.sixes}</td><td>${calcSR(s.r,s.b)}</td>
+    </tr>
+    <tr>
+      <td>${ns.name}</td>
+      <td><b>${ns.r}</b></td><td>${ns.b}</td><td>${ns.fours}</td><td>${ns.sixes}</td><td>${calcSR(ns.r,ns.b)}</td>
+    </tr>
+  `;
+
+  // Bowler
+  const bw = d.bowler || {name:"Bowler",balls:0,r:0,w:0};
+  document.getElementById("bowlName").textContent = bw.name;
+  document.getElementById("bowlStats").textContent =
+    `${fmtOv(bw.balls)} Ov • ${bw.r} Runs • ${bw.w} Wkts • Econ: ${calcEcon(bw.r, bw.balls)}`;
+}
+
+async function fetchLive(){
+  try{
+    const res = await fetch(API_URL, { cache: "no-store" });
+    const json = await res.json();
+    if(json.status === "success" && json.data){
+      renderScoreboard(json.data);
+    }
+  }catch(e){}
+}
+
+fetchLive();
+setInterval(fetchLive, 2000);
+</script>
+</body>
+</html>
