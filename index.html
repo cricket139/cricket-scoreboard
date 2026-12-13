@@ -12,208 +12,180 @@ html,body{width:100%;height:100%;background:#040b16;color:#fff;overflow:hidden}
   background:radial-gradient(circle at 50% 20%,#0d2647,#050e1c 80%);
   border:2px solid #1e4270
 }
-
-/* TOP HEADER */
 .top-bar{
-  height:18%;min-height:62px;display:flex;align-items:stretch;
+  height:18%;min-height:60px;flex-shrink:0;display:flex;align-items:stretch;
   background:linear-gradient(90deg,#081a33 0%,#123563 50%,#081a33 100%);
-  border-bottom:2px solid #2b5b94;position:relative
+  border-bottom:2px solid #2b5b94
 }
 .score-tag{
-  background:#dc2626;color:#fff;font-weight:900;font-size:11px;
+  background:#dc2626;color:#fff;font-weight:900;font-size:10px;
   writing-mode:vertical-rl;transform:rotate(180deg);
-  display:flex;align-items:center;justify-content:center;padding:0 5px;letter-spacing:1.5px
+  display:flex;align-items:center;justify-content:center;padding:0 4px;letter-spacing:1.5px;flex-shrink:0
 }
-.top-left{
-  flex:1.2;display:flex;align-items:center;gap:10px;padding:4px 12px
-}
+.top-left{flex:1.25;display:flex;align-items:center;gap:8px;padding:4px 10px;min-width:0}
 .flag-circle{
-  width:42px;height:42px;border-radius:50%;overflow:hidden;
+  width:38px;height:38px;border-radius:50%;overflow:hidden;
   border:2px solid #f8c843;background:#0f294a;flex-shrink:0;
   display:flex;align-items:center;justify-content:center
 }
 .flag-circle svg{width:100%;height:100%}
-.bat-info{display:flex;flex-direction:column}
-.bat-team-name{font-size:13px;font-weight:800;color:#93c5fd;letter-spacing:1px}
-.bat-score-row{display:flex;align-items:baseline;gap:8px}
-.big-score{font-size:32px;font-weight:900;color:#f8c843;line-height:1}
-.big-overs{font-size:16px;font-weight:700;color:#e2e8f0}
-
+.bat-info{display:flex;flex-direction:column;min-width:0}
+.bat-team-name{font-size:12px;font-weight:800;color:#93c5fd;letter-spacing:1px}
+.bat-score-row{display:flex;align-items:baseline;gap:6px}
+.big-score{font-size:28px;font-weight:900;color:#f8c843;line-height:1}
+.big-overs{font-size:14px;font-weight:700;color:#e2e8f0}
 .top-center{
-  flex:0.8;display:flex;align-items:center;justify-content:center;
+  flex:0.75;display:flex;align-items:center;justify-content:center;
   background:rgba(0,0,0,0.45);border-left:1px solid #254e80;border-right:1px solid #254e80;
-  position:relative;overflow:hidden
+  padding:0 6px;overflow:hidden
 }
 .event-badge{
-  font-size:34px;font-weight:900;color:#fff;letter-spacing:1px;
-  text-shadow:0 0 14px rgba(56,189,248,0.8);transition:transform 0.25s ease
+  font-size:26px;font-weight:900;color:#fff;letter-spacing:1px;
+  text-shadow:0 0 14px rgba(56,189,248,0.8);transition:transform 0.25s ease;white-space:nowrap
 }
-.event-badge.pop{transform:scale(1.22);color:#f8c843}
+.event-badge.pop{transform:scale(1.18);color:#f8c843}
 .event-badge.wkt{color:#f87171;text-shadow:0 0 16px rgba(239,68,68,0.9)}
-
-.top-right{
-  flex:1.2;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:4px 12px
-}
-.bowl-info{text-align:right}
-.bowl-team-name{font-size:15px;font-weight:900;color:#f8c843;letter-spacing:.8px}
-.bowl-sub{font-size:12px;font-weight:800;color:#fff;letter-spacing:1.2px}
+.top-right{flex:1.25;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:4px 10px;min-width:0}
+.bowl-info{text-align:right;min-width:0}
+.bowl-team-name{font-size:13px;font-weight:900;color:#f8c843;letter-spacing:.6px}
+.bowl-sub{font-size:11px;font-weight:800;color:#fff;letter-spacing:1px}
 .ai-btn{
-  background:#16a34a;color:#fff;border:1px solid #4ade80;border-radius:14px;
-  padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer;margin-left:6px
+  background:#16a34a;color:#fff;border:1px solid #4ade80;border-radius:12px;
+  padding:4px 8px;font-size:10px;font-weight:800;cursor:pointer;flex-shrink:0
 }
 .ai-btn.off{background:#334155;border-color:#64748b;color:#cbd5e1}
-
-/* MIDDLE SECTION */
-.mid-area{
-  flex:1;display:grid;grid-template-columns:1.9fr 1fr;overflow:hidden
-}
-
-/* LEFT PANEL */
+.mid-area{flex:1;display:grid;grid-template-columns:1.85fr 1fr;overflow:hidden;min-height:0}
 .left-panel{
   display:flex;flex-direction:column;justify-content:space-between;
-  border-right:2px solid #1e4270;background:rgba(7,20,38,0.92)
+  border-right:2px solid #1e4270;background:rgba(7,20,38,0.92);min-width:0
 }
 .bat-table{width:100%;border-collapse:collapse}
 .bat-table th{
-  background:#0c2544;color:#93c5fd;font-size:11px;padding:4px 8px;text-align:right;
+  background:#0c2544;color:#93c5fd;font-size:11px;padding:4px 6px;text-align:right;
   border-bottom:1px solid #1e4270
 }
-.bat-table th:first-child{text-align:left;padding-left:12px}
+.bat-table th:first-child{text-align:left;padding-left:10px}
 .bat-table td{
-  padding:6px 8px;font-size:15px;font-weight:700;text-align:right;
+  padding:6px 6px;font-size:14px;font-weight:700;text-align:right;
   border-bottom:1px solid rgba(255,255,255,0.07)
 }
-.bat-table td:first-child{text-align:left;padding-left:12px}
+.bat-table td:first-child{text-align:left;padding-left:10px}
 .row-striker{background:linear-gradient(90deg,rgba(20,83,45,0.55),rgba(13,38,71,0.4));border-left:4px solid #f8c843}
 .strike-pill{
   background:#f8c843;color:#000;font-size:9px;font-weight:900;
-  padding:1px 5px;border-radius:4px;margin-left:6px;vertical-align:middle
+  padding:1px 5px;border-radius:4px;margin-left:5px;vertical-align:middle
 }
-
-/* PROJECTED / WIN CHANCE BAR */
 .proj-bar{
   background:linear-gradient(90deg,#061324,#0f2d52,#061324);
-  padding:5px 12px;font-size:13px;font-weight:800;color:#38bdf8;
+  padding:5px 10px;font-size:12px;font-weight:800;color:#38bdf8;
   border-top:1px solid #1d4473;border-bottom:1px solid #1d4473;
   display:flex;justify-content:space-between;align-items:center
 }
 .proj-bar span b{color:#f8c843}
-
-/* BOWLER & LAST WICKET */
-.bowl-wkt-grid{
-  display:grid;grid-template-columns:1.45fr 1fr;border-bottom:1px solid #1e4270
-}
-.bowl-box{border-right:1px solid #1e4270}
+.bowl-wkt-grid{display:grid;grid-template-columns:1.45fr 1fr;border-bottom:1px solid #1e4270}
+.bowl-box{border-right:1px solid #1e4270;min-width:0}
 .mini-head{
   background:#0c2544;color:#93c5fd;font-size:10px;font-weight:800;
   padding:3px 8px;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1.2fr;text-align:right
 }
 .mini-head span:first-child{text-align:left}
 .mini-row{
-  padding:5px 8px;font-size:14px;font-weight:800;
+  padding:5px 8px;font-size:13px;font-weight:800;
   display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1.2fr;text-align:right;align-items:center
 }
-.mini-row span:first-child{text-align:left;color:#fff}
-.wkt-box{padding:4px 10px;display:flex;flex-direction:column;justify-content:center;background:#091b33}
+.mini-row span:first-child{text-align:left;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wkt-box{padding:4px 8px;display:flex;flex-direction:column;justify-content:center;background:#091b33;min-width:0}
 .wkt-title{font-size:10px;font-weight:800;color:#f87171;letter-spacing:.6px}
-.wkt-val{font-size:13px;font-weight:800;color:#f8c843;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* SCROLLING TICKER */
-.ticker-wrap{
-  height:28px;background:#050f1f;display:flex;align-items:center;overflow:hidden
-}
+.wkt-val{font-size:12px;font-weight:800;color:#f8c843;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker-wrap{height:26px;background:#050f1f;display:flex;align-items:center;overflow:hidden}
 .ticker-tag{
-  background:#f8c843;color:#000;font-size:11px;font-weight:900;
-  padding:0 10px;height:100%;display:flex;align-items:center;white-space:nowrap;z-index:2
+  background:#f8c843;color:#000;font-size:10px;font-weight:900;
+  padding:0 8px;height:100%;display:flex;align-items:center;white-space:nowrap;z-index:2
 }
 .ticker-move{
   white-space:nowrap;padding-left:100%;animation:scrollTxt 22s linear infinite;
-  font-size:13px;font-weight:700;color:#e2e8f0
+  font-size:12px;font-weight:700;color:#e2e8f0
 }
 @keyframes scrollTxt{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-
-/* RIGHT PANEL (CRR + WAGON WHEEL / PITCH MAP) */
-.right-panel{
-  display:flex;flex-direction:column;background:#07172b;padding:6px;gap:6px
-}
+.right-panel{display:flex;flex-direction:column;background:#07172b;padding:6px;gap:6px;min-width:0;min-height:0}
 .crr-box{
   background:linear-gradient(90deg,#0f2d52,#184378);border:1px solid #2b5b94;
-  border-radius:8px;padding:4px 10px;text-align:center;
-  font-size:18px;font-weight:900;color:#fff;letter-spacing:.5px
+  border-radius:8px;padding:4px 8px;text-align:center;flex-shrink:0;
+  font-size:16px;font-weight:900;color:#fff;letter-spacing:.5px
 }
 .crr-box span{color:#f8c843}
 .gfx-box{
-  flex:1;background:#091c34;border:1px solid #234978;border-radius:10px;
+  flex:1;background:#091c34;border:1px solid #234978;border-radius:10px;min-height:0;
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden
 }
 .gfx-svg{width:100%;height:100%;max-height:175px}
 .gfx-label{
-  position:absolute;bottom:5px;background:rgba(0,0,0,0.75);color:#f8c843;
-  font-size:11px;font-weight:900;padding:2px 10px;border-radius:10px;
+  position:absolute;bottom:5px;background:rgba(0,0,0,0.8);color:#f8c843;
+  font-size:10px;font-weight:900;padding:2px 8px;border-radius:10px;
   border:1px solid #f8c843;letter-spacing:.8px
 }
-
-/* BOTTOM BAR */
 .bottom-bar{
-  height:14%;min-height:42px;background:#040c18;border-top:2px solid #1e4270;
-  display:flex;align-items:center;padding:0 10px;gap:10px;overflow:hidden
+  height:13%;min-height:42px;flex-shrink:0;background:#040c18;border-top:2px solid #1e4270;
+  display:flex;align-items:center;padding:0 8px;gap:8px;overflow:hidden
 }
 .sub-pill{
   display:flex;align-items:center;border-radius:20px;overflow:hidden;flex-shrink:0;
   box-shadow:0 0 10px rgba(220,38,38,0.5)
 }
-.sub-red{background:#dc2626;color:#fff;font-size:12px;font-weight:900;padding:5px 10px;letter-spacing:.6px}
-.sub-yel{background:#f8c843;color:#000;font-size:12px;font-weight:900;padding:5px 10px;letter-spacing:.6px}
-.overs-strip{
-  display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap
-}
-.ov-tag{
-  background:#f8c843;color:#000;font-size:11px;font-weight:900;
-  padding:3px 7px;border-radius:6px;margin-left:4px
-}
+.sub-red{background:#dc2626;color:#fff;font-size:11px;font-weight:900;padding:4px 8px;letter-spacing:.5px}
+.sub-yel{background:#f8c843;color:#000;font-size:11px;font-weight:900;padding:4px 8px;letter-spacing:.5px}
+.overs-strip{display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}
+.ov-tag{background:#f8c843;color:#000;font-size:10px;font-weight:900;padding:2px 6px;border-radius:6px;margin-left:3px}
 .b-dot{
-  width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:900;background:#1e3a5f;color:#fff;border:1px solid #3b6ea5
+  width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;background:#1e3a5f;color:#fff;border:1px solid #3b6ea5
 }
 .b-dot.four{background:#16a34a;border-color:#4ade80}
 .b-dot.six{background:#9333ea;border-color:#c084fc}
 .b-dot.wkt{background:#dc2626;border-color:#f87171}
 .b-dot.ext{background:#d97706;border-color:#fbbf24}
+@media (orientation: portrait) {
+  .top-bar{height:auto;min-height:58px}
+  .flag-circle{width:28px;height:28px}
+  .big-score{font-size:20px}
+  .big-overs{font-size:11px}
+  .event-badge{font-size:17px}
+  .bowl-team-name{font-size:11px}
+  .bowl-sub{font-size:9px}
+  .mid-area{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .left-panel{border-right:none;border-bottom:2px solid #1e4270}
+  .gfx-svg{max-height:150px}
+}
 </style>
 </head>
 <body onclick="unlockAudio()">
 <div class="tv-wrap">
-  <!-- TOP HEADER -->
   <div class="top-bar">
     <div class="score-tag">SCORE</div>
     <div class="top-left">
       <div class="flag-circle" id="batFlag"></div>
       <div class="bat-info">
-        <div class="bat-team-name" id="batName">INDIA</div>
+        <div class="bat-team-name" id="batName">IND</div>
         <div class="bat-score-row">
           <span class="big-score" id="mainScore">0/0</span>
           <span class="big-overs" id="mainOvers">0.0</span>
         </div>
       </div>
     </div>
-
     <div class="top-center">
       <div class="event-badge" id="eventBadge">LIVE</div>
     </div>
-
     <div class="top-right">
       <div class="bowl-info">
-        <div class="bowl-team-name" id="bowlName">SRI LANKA</div>
+        <div class="bowl-team-name" id="bowlName">SL</div>
         <div class="bowl-sub">BOWLING</div>
       </div>
       <div class="flag-circle" id="bowlFlag"></div>
-      <button class="ai-btn" id="aiToggle" onclick="toggleAI(event)">🔊 AI ON</button>
+      <button class="ai-btn" id="aiToggle" onclick="toggleAI(event)">🔊 AI</button>
     </div>
   </div>
 
-  <!-- MIDDLE SECTION -->
   <div class="mid-area">
-    <!-- LEFT PANEL -->
     <div class="left-panel">
       <table class="bat-table">
         <thead>
@@ -221,38 +193,29 @@ html,body{width:100%;height:100%;background:#040b16;color:#fff;overflow:hidden}
         </thead>
         <tbody id="batBody"></tbody>
       </table>
-
-      <div class="proj-bar" id="projBar">
-        <span>PROJECTED: <b>--</b></span>
-      </div>
-
+      <div class="proj-bar" id="projBar"><span>PROJECTED: <b>--</b></span></div>
       <div class="bowl-wkt-grid">
         <div class="bowl-box">
           <div class="mini-head"><span>BOWLER</span><span>Ov</span><span>R</span><span>W</span><span>ECO</span></div>
-          <div class="mini-row" id="bowlRow">
-            <span>--</span><span>0.0</span><span>0</span><span>0</span><span>0.00</span>
-          </div>
+          <div class="mini-row" id="bowlRow"><span>--</span><span>0.0</span><span>0</span><span>0</span><span>0.00</span></div>
         </div>
         <div class="wkt-box">
           <div class="wkt-title">LAST WICKET:</div>
           <div class="wkt-val" id="lastWkt">--</div>
         </div>
       </div>
-
       <div class="ticker-wrap">
         <div class="ticker-tag">SUBSCRIBE CHANNEL</div>
         <div class="ticker-move" id="tickerText">SUBSCRIBE CHANNEL • LIVE CRICKET SCOREBOARD &amp; HINDI COMMENTARY</div>
       </div>
     </div>
 
-    <!-- RIGHT PANEL -->
     <div class="right-panel">
       <div class="crr-box">CRR: <span id="crrVal">0.00</span></div>
       <div class="gfx-box" id="gfxBox"></div>
     </div>
   </div>
 
-  <!-- BOTTOM BAR -->
   <div class="bottom-bar">
     <div class="sub-pill">
       <span class="sub-red">SUBSCRIBE</span>
@@ -268,7 +231,16 @@ let aiEnabled = true;
 let lastSpokenEventId = null;
 let showWinChance = false;
 let showPitchView = false;
-let latestData = null;
+
+let latestData = {
+  batTeam: "IND", bowlTeam: "SL", runs: 0, wickets: 0, balls: 0, target: 0, maxOvers: 50,
+  lastEventText: "LIVE", shotZone: "DEEP POINT", ballLength: "GOOD", bowlStyle: "RIGHT ARM FAST",
+  striker: { name: "Rohit Sharma", r: 0, b: 0, fours: 0, sixes: 0 },
+  nonStriker: { name: "Virat Kohli", r: 0, b: 0, fours: 0, sixes: 0 },
+  bowler: { name: "A. Fernando", balls: 0, r: 0, w: 0 },
+  lastWicket: "--", tickerText: "SUBSCRIBE CHANNEL • LIVE CRICKET SCOREBOARD",
+  recentBalls: [], oversHistory: []
+};
 
 function unlockAudio(){
   if('speechSynthesis' in window && window.speechSynthesis.paused){
@@ -280,7 +252,7 @@ function toggleAI(e){
   e.stopPropagation();
   aiEnabled = !aiEnabled;
   const btn = document.getElementById("aiToggle");
-  btn.textContent = aiEnabled ? "🔊 AI ON" : "🔇 AI OFF";
+  btn.textContent = aiEnabled ? "🔊 AI" : "🔇 OFF";
   btn.classList.toggle("off", !aiEnabled);
   if(!aiEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
 }
@@ -292,23 +264,22 @@ function speakHindi(text){
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "hi-IN";
     u.rate = 1.04;
-    u.pitch = 1.0;
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
 
 function getFlagSVG(code){
   const c = (code || "").toUpperCase().trim();
-  if(c.startsWith("IND")) return `<svg viewBox="0 0 60 60"><rect width="60" height="20" fill="#FF9933"/><rect y="20" width="60" height="20" fill="#FFF"/><rect y="40" width="60" height="20" fill="#138808"/><circle cx="30" cy="30" r="7" fill="none" stroke="#000080" stroke-width="2"/></svg>`;
-  if(c.startsWith("SL") || c.includes("SRI")) return `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#FFB700"/><rect x="4" y="6" width="12" height="48" fill="#00534E"/><rect x="16" y="6" width="12" height="48" fill="#EB7400"/><rect x="30" y="6" width="26" height="48" fill="#8D153A"/></svg>`;
-  if(c.startsWith("PAK")) return `<svg viewBox="0 0 60 60"><rect width="16" height="60" fill="#FFF"/><rect x="16" width="44" height="60" fill="#01411C"/><circle cx="38" cy="30" r="11" fill="#FFF"/><circle cx="41" cy="28" r="9" fill="#01411C"/></svg>`;
-  if(c.startsWith("AUS")) return `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#00008B"/><rect width="30" height="30" fill="#012169"/><path d="M0,0 L30,30 M30,0 L0,30" stroke="#FFF" stroke-width="4"/><path d="M15,0 V30 M0,15 H30" stroke="#E4002B" stroke-width="5"/><circle cx="45" cy="20" r="3" fill="#FFF"/><circle cx="45" cy="44" r="4" fill="#FFF"/></svg>`;
-  if(c.startsWith("ENG")) return `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#FFF"/><path d="M30,0 V60 M0,30 H60" stroke="#CE1124" stroke-width="10"/></svg>`;
-  if(c.startsWith("SA")) return `<svg viewBox="0 0 60 60"><rect width="60" height="30" fill="#E03C31"/><rect y="30" width="60" height="30" fill="#001489"/><path d="M0,0 L30,30 L0,60" fill="#007749" stroke="#FFB81C" stroke-width="4"/></svg>`;
-  if(c.startsWith("NZ")) return `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#00247D"/><path d="M0,0 L28,28 M28,0 L0,28" stroke="#FFF" stroke-width="3"/><circle cx="44" cy="18" r="3" fill="#CC142B"/><circle cx="44" cy="44" r="3" fill="#CC142B"/></svg>`;
-  if(c.startsWith("BAN")) return `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#006A4E"/><circle cx="27" cy="30" r="13" fill="#F42A41"/></svg>`;
-  if(c.startsWith("AFG")) return `<svg viewBox="0 0 60 60"><rect width="20" height="60" fill="#000"/><rect x="20" width="20" height="60" fill="#D32011"/><rect x="40" width="20" height="60" fill="#007A36"/></svg>`;
-  return `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#1e3a8a"/><text x="30" y="36" font-size="18" font-weight="bold" fill="#f8c843" text-anchor="middle">${c.slice(0,3)||"CRK"}</text></svg>`;
+  if(c.startsWith("IND")) return '<svg viewBox="0 0 60 60"><rect width="60" height="20" fill="#FF9933"/><rect y="20" width="60" height="20" fill="#FFF"/><rect y="40" width="60" height="20" fill="#138808"/><circle cx="30" cy="30" r="7" fill="none" stroke="#000080" stroke-width="2"/></svg>';
+  if(c.startsWith("SL") || c.includes("SRI")) return '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#FFB700"/><rect x="4" y="6" width="12" height="48" fill="#00534E"/><rect x="16" y="6" width="12" height="48" fill="#EB7400"/><rect x="30" y="6" width="26" height="48" fill="#8D153A"/></svg>';
+  if(c.startsWith("PAK")) return '<svg viewBox="0 0 60 60"><rect width="16" height="60" fill="#FFF"/><rect x="16" width="44" height="60" fill="#01411C"/><circle cx="38" cy="30" r="11" fill="#FFF"/><circle cx="41" cy="28" r="9" fill="#01411C"/></svg>';
+  if(c.startsWith("AUS")) return '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#00008B"/><rect width="30" height="30" fill="#012169"/><path d="M0,0 L30,30 M30,0 L0,30" stroke="#FFF" stroke-width="4"/><path d="M15,0 V30 M0,15 H30" stroke="#E4002B" stroke-width="5"/><circle cx="45" cy="20" r="3" fill="#FFF"/><circle cx="45" cy="44" r="4" fill="#FFF"/></svg>';
+  if(c.startsWith("ENG")) return '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#FFF"/><path d="M30,0 V60 M0,30 H60" stroke="#CE1124" stroke-width="10"/></svg>';
+  if(c.startsWith("SA")) return '<svg viewBox="0 0 60 60"><rect width="60" height="30" fill="#E03C31"/><rect y="30" width="60" height="30" fill="#001489"/><path d="M0,0 L30,30 L0,60" fill="#007749" stroke="#FFB81C" stroke-width="4"/></svg>';
+  if(c.startsWith("NZ")) return '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#00247D"/><path d="M0,0 L28,28 M28,0 L0,28" stroke="#FFF" stroke-width="3"/><circle cx="44" cy="18" r="3" fill="#CC142B"/><circle cx="44" cy="44" r="3" fill="#CC142B"/></svg>';
+  if(c.startsWith("BAN")) return '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#006A4E"/><circle cx="27" cy="30" r="13" fill="#F42A41"/></svg>';
+  if(c.startsWith("AFG")) return '<svg viewBox="0 0 60 60"><rect width="20" height="60" fill="#000"/><rect x="20" width="20" height="60" fill="#D32011"/><rect x="40" width="20" height="60" fill="#007A36"/></svg>';
+  return '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#1e3a8a"/><text x="30" y="36" font-size="18" font-weight="bold" fill="#f8c843" text-anchor="middle">' + (c.slice(0,3) || "CRK") + '</text></svg>';
 }
 
 function fmtOv(b){ return Math.floor(b/6) + "." + (b%6); }
@@ -335,70 +306,69 @@ function renderGraphic(d){
 
   if(!showPitchView){
     const pt = SHOT_COORDS[zone] || [145, 72];
-    box.innerHTML = `
-      <svg class="gfx-svg" viewBox="0 0 180 165">
-        <ellipse cx="90" cy="82" rx="76" ry="72" fill="#15803d" stroke="#86efac" stroke-width="2.5"/>
-        <ellipse cx="90" cy="82" rx="48" ry="45" fill="none" stroke="rgba(255,255,255,0.45)" stroke-dasharray="4 3" stroke-width="1.5"/>
-        <rect x="83" y="64" width="14" height="36" rx="2" fill="#eab308" stroke="#fef08a" stroke-width="1"/>
-        <circle cx="62" cy="52" r="3" fill="#fff"/><circle cx="118" cy="50" r="3" fill="#fff"/>
-        <circle cx="52" cy="95" r="3" fill="#fff"/><circle cx="128" cy="95" r="3" fill="#fff"/>
-        <circle cx="75" cy="126" r="3" fill="#fff"/><circle cx="108" cy="126" r="3" fill="#fff"/>
-        <line x1="90" y1="74" x2="${pt[0]}" y2="${pt[1]}" stroke="#f8c843" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="${pt[0]}" cy="${pt[1]}" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
-      </svg>
-      <div class="gfx-label">${zone}</div>
-    `;
+    box.innerHTML =
+      '<svg class="gfx-svg" viewBox="0 0 180 165">' +
+      '<ellipse cx="90" cy="82" rx="76" ry="72" fill="#15803d" stroke="#86efac" stroke-width="2.5"/>' +
+      '<ellipse cx="90" cy="82" rx="48" ry="45" fill="none" stroke="rgba(255,255,255,0.45)" stroke-dasharray="4 3" stroke-width="1.5"/>' +
+      '<rect x="83" y="64" width="14" height="36" rx="2" fill="#eab308" stroke="#fef08a" stroke-width="1"/>' +
+      '<circle cx="62" cy="52" r="3" fill="#fff"/><circle cx="118" cy="50" r="3" fill="#fff"/>' +
+      '<circle cx="52" cy="95" r="3" fill="#fff"/><circle cx="128" cy="95" r="3" fill="#fff"/>' +
+      '<circle cx="75" cy="126" r="3" fill="#fff"/><circle cx="108" cy="126" r="3" fill="#fff"/>' +
+      '<line x1="90" y1="74" x2="' + pt[0] + '" y2="' + pt[1] + '" stroke="#f8c843" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>' +
+      '</svg><div class="gfx-label">' + zone + '</div>';
   } else {
     const pitchY = len === "FULL" ? 105 : (len === "SHORT" ? 55 : 80);
-    box.innerHTML = `
-      <svg class="gfx-svg" viewBox="0 0 180 165">
-        <rect width="180" height="165" fill="#0d3b2e"/>
-        <polygon points="62,18 118,18 134,145 46,145" fill="#d97706" stroke="#fde047" stroke-width="2"/>
-        <rect x="55" y="42" width="70" height="26" fill="rgba(239,68,68,0.45)"/>
-        <rect x="51" y="68" width="78" height="28" fill="rgba(34,197,94,0.45)"/>
-        <rect x="48" y="96" width="84" height="32" fill="rgba(59,130,246,0.45)"/>
-        <text x="148" y="58" font-size="10" font-weight="bold" fill="#fca5a5">SHORT</text>
-        <text x="148" y="85" font-size="10" font-weight="bold" fill="#86efac">GOOD</text>
-        <text x="148" y="114" font-size="10" font-weight="bold" fill="#93c5fd">FULL</text>
-        <line x1="90" y1="22" x2="90" y2="${pitchY}" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 2"/>
-        <circle cx="90" cy="${pitchY}" r="6" fill="#ef4444" stroke="#fff" stroke-width="2"/>
-      </svg>
-      <div class="gfx-label">${style} • ${len}</div>
-    `;
+    box.innerHTML =
+      '<svg class="gfx-svg" viewBox="0 0 180 165">' +
+      '<rect width="180" height="165" fill="#0d3b2e"/>' +
+      '<polygon points="62,18 118,18 134,145 46,145" fill="#d97706" stroke="#fde047" stroke-width="2"/>' +
+      '<rect x="55" y="42" width="70" height="26" fill="rgba(239,68,68,0.45)"/>' +
+      '<rect x="51" y="68" width="78" height="28" fill="rgba(34,197,94,0.45)"/>' +
+      '<rect x="48" y="96" width="84" height="32" fill="rgba(59,130,246,0.45)"/>' +
+      '<text x="148" y="58" font-size="10" font-weight="bold" fill="#fca5a5">SHORT</text>' +
+      '<text x="148" y="85" font-size="10" font-weight="bold" fill="#86efac">GOOD</text>' +
+      '<text x="148" y="114" font-size="10" font-weight="bold" fill="#93c5fd">FULL</text>' +
+      '<line x1="90" y1="22" x2="90" y2="' + pitchY + '" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 2"/>' +
+      '<circle cx="90" cy="' + pitchY + '" r="6" fill="#ef4444" stroke="#fff" stroke-width="2"/>' +
+      '</svg><div class="gfx-label">' + style + ' • ' + len + '</div>';
   }
 }
 
 function buildCommentary(d){
   const ev = String(d.lastEventText || "").toUpperCase();
-  const bat = d.striker?.name || "Batsman";
-  const bowl = d.bowler?.name || "Bowler";
+  const bat = (d.striker && d.striker.name) ? d.striker.name : "Batsman";
+  const bowl = (d.bowler && d.bowler.name) ? d.bowler.name : "Bowler";
   const zone = (d.shotZone || "deep point").toLowerCase();
-  const scoreLine = `${d.batTeam} ka score ${d.runs} run ${d.wickets} wicket par`;
+  const scoreLine = d.batTeam + " ka score " + d.runs + " run " + d.wickets + " wicket par";
 
-  if(ev === "4") return `Shaandaar chauka! ${bat} ke balle se ${zone} ki disha mein 4 run! ${scoreLine}.`;
-  if(ev === "6") return `Gagan-chumbi chhakka! ${bat} ne ball ko boundary ke bahar bhej diya, 6 run! ${scoreLine}.`;
-  if(ev === "W") return `Out! Bada wicket gira! ${bowl} ko mili safalta! ${scoreLine}.`;
-  if(ev === "WD") return `Wide ball, ek extra run mila. ${scoreLine}.`;
-  if(ev === "NB") return `No ball! Free hit ka mauka. ${scoreLine}.`;
-  if(ev === "0") return `Achhi ball ${bowl} dwara, koi run nahi.`;
-  if(ev === "1" || ev === "2" || ev === "3") return `${ev} run liya, ${scoreLine}.`;
+  if(ev === "4") return "Shaandaar chauka! " + bat + " ke balle se " + zone + " ki disha mein 4 run! " + scoreLine + ".";
+  if(ev === "6") return "Gagan-chumbi chhakka! " + bat + " ne ball ko boundary ke bahar bhej diya, 6 run! " + scoreLine + ".";
+  if(ev === "W") return "Out! Bada wicket gira! " + bowl + " ko mili safalta! " + scoreLine + ".";
+  if(ev === "WD") return "Wide ball, ek extra run mila. " + scoreLine + ".";
+  if(ev === "NB") return "No ball! Free hit ka mauka. " + scoreLine + ".";
+  if(ev === "0") return "Achhi ball " + bowl + " dwara, koi run nahi.";
+  if(ev === "1" || ev === "2" || ev === "3") return ev + " run liya, " + scoreLine + ".";
   return "";
 }
 
 function render(d){
   if(!d) return;
   latestData = d;
-  document.getElementById("batName").textContent = (d.batTeam || "INDIA").toUpperCase();
-  document.getElementById("bowlName").textContent = (d.bowlTeam || "SRI LANKA").toUpperCase();
+  const runs = Number(d.runs) || 0;
+  const wkts = Number(d.wickets) || 0;
+  const balls = Number(d.balls) || 0;
+
+  document.getElementById("batName").textContent = (d.batTeam || "IND").toUpperCase();
+  document.getElementById("bowlName").textContent = (d.bowlTeam || "SL").toUpperCase();
   document.getElementById("batFlag").innerHTML = getFlagSVG(d.batTeam);
   document.getElementById("bowlFlag").innerHTML = getFlagSVG(d.bowlTeam);
-  document.getElementById("mainScore").textContent = `${d.runs ?? 0}/${d.wickets ?? 0}`;
-  document.getElementById("mainOvers").textContent = fmtOv(d.balls ?? 0);
+  document.getElementById("mainScore").textContent = runs + "/" + wkts;
+  document.getElementById("mainOvers").textContent = fmtOv(balls);
 
-  const crrVal = d.balls > 0 ? (d.runs / d.balls) * 6 : 0;
+  const crrVal = balls > 0 ? (runs / balls) * 6 : 0;
   document.getElementById("crrVal").textContent = crrVal.toFixed(2);
 
-  // Center Event Badge + AI Commentary Trigger
   const evEl = document.getElementById("eventBadge");
   const evTxt = d.lastEventText || "LIVE";
   evEl.textContent = evTxt === "W" ? "WICKET" : evTxt;
@@ -408,40 +378,15 @@ function render(d){
     const isFirstLoad = (lastSpokenEventId === null);
     lastSpokenEventId = d.eventId;
     evEl.classList.add("pop");
-    setTimeout(()=>evEl.classList.remove("pop"), 700);
+    setTimeout(function(){ evEl.classList.remove("pop"); }, 700);
     if(!isFirstLoad){
       const msg = buildCommentary(d);
       if(msg) speakHindi(msg);
     }
   }
 
-  // Batsmen Table
   const s = d.striker || {name:"Batsman 1",r:0,b:0,fours:0,sixes:0};
   const ns = d.nonStriker || {name:"Batsman 2",r:0,b:0,fours:0,sixes:0};
-  document.getElementById("batBody").innerHTML = `
-    <tr class="row-striker">
-      <td>${s.name} <span class="strike-pill">STRIKE</span></td>
-      <td>${s.r}</td><td>(${s.b})</td><td>${s.fours}</td><td>${s.sixes}</td><td>${calcSR(s.r,s.b)}</td>
-    </tr>
-    <tr>
-      <td>${ns.name}</td>
-      <td>${ns.r}</td><td>(${ns.b})</td><td>${ns.fours}</td><td>${ns.sixes}</td><td>${calcSR(ns.r,ns.b)}</td>
-    </tr>
-  `;
-
-  // Projected Score / Win Chance Bar
-  const maxOv = d.maxOvers || 50;
-  const projBar = document.getElementById("projBar");
-  if(d.target && d.target > 0){
-    const need = Math.max(0, d.target - d.runs);
-    const remBalls = Math.max(0, (maxOv * 6) - d.balls);
-    const rrr = remBalls > 0 ? ((need / remBalls) * 6).toFixed(2) : "0.00";
-    const batWin = Math.min(95, Math.max(5, Math.round(50 + (crrVal - parseFloat(rrr)) * 12)));
-    if(showWinChance){
-      projBar.innerHTML = `<span>WIN CHANCE: <b>${d.batTeam} ${batWin}%</b> | <b>${d.bowlTeam} ${100-batWin}%</b></span><span>TARGET: <b>${d.target}</b></span>`;
-    } else {
-      projBar.innerHTML = `<span>NEED <b>${need}</b> IN <b>${remBalls}</b> BALLS</span><span>RRR: <b>${rrr}</b></span>`;
-    }
-  } else {
-    const p1 = Math.round(crrVal * maxOv);
-    const p2 = Mat
+  document.getElementById("batBody").innerHTML =
+    '<tr class="row-striker"><td>' + s.name + ' <span class="strike-pill">STRIKE</span></td><td>' + (s.r||0) + '</td><td>(' + (s.b||0) + ')</td><td>' + (s.fours||0) + '</td><td>' + (s.sixes||0) + '</td><td>' + calcSR(s.r||0,s.b||0) + '</td></tr>' +
+    '<tr><td>' + ns.name + '</td
