@@ -3,49 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cricket Live Score</title>
+<title>India & IPL Live Cricket Score</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;background:#071526;color:white;
+  margin:0;background:#071526;color:#fff;
   font-family:Arial,sans-serif;padding:16px
 }
 .container{max-width:1100px;margin:auto}
 .header{text-align:center;margin-bottom:18px}
-.header h1{margin:5px;color:#f8c843;font-size:30px}
-.header p{color:#b8c7d9;margin:5px}
+.header h1{margin:5px;color:#f8c843;font-size:28px}
+.header p{color:#b8c7d9;margin:5px;font-size:14px}
 .live-tag{
-  display:inline-block;background:#d62828;padding:6px 13px;
-  border-radius:20px;font-size:12px;font-weight:bold
+  display:inline-block;background:#d62828;padding:6px 14px;
+  border-radius:20px;font-size:12px;font-weight:bold;letter-spacing:.5px
 }
+.live-tag.ended{background:#2d6a4f}
+.live-tag.upcoming{background:#1d4ed8}
 .panel{
   background:#102944;border:1px solid #244563;
   border-radius:14px;padding:18px;margin-bottom:15px
 }
 .match-title{text-align:center;color:#f8c843;font-size:19px;font-weight:bold}
-.status{text-align:center;color:#b8c7d9;margin:12px 0}
+.status{text-align:center;color:#e2ecf5;margin:10px 0;font-size:15px}
 .score-area{
   display:grid;grid-template-columns:1fr 1fr;
-  gap:12px;text-align:center;margin:22px 0
+  gap:12px;text-align:center;margin:20px 0
 }
 .team{
-  background:#173858;padding:18px 8px;border-radius:12px
+  background:#173858;padding:16px 10px;border-radius:12px;
+  border:1px solid #2b547e
 }
-.team-name{font-size:17px;font-weight:bold}
-.score{font-size:27px;font-weight:bold;margin-top:10px}
-.overs{font-size:13px;color:#c3d4e5;margin-top:5px}
+.team-logo{
+  width:48px;height:48px;object-fit:contain;border-radius:50%;
+  background:#0c2138;padding:4px;margin-bottom:8px;display:none
+}
+.team-name{font-size:16px;font-weight:bold}
+.score{font-size:28px;font-weight:bold;margin-top:8px;color:#f8c843}
+.overs{font-size:13px;color:#c3d4e5;margin-top:4px}
+.crr{font-size:12px;color:#8be9fd;margin-top:4px;font-weight:bold}
 .details{text-align:center;color:#c3d4e5;font-size:13px;line-height:1.8}
 select,button{
-  width:100%;padding:13px;border-radius:8px;
+  width:100%;padding:12px;border-radius:8px;
   border:0;font-size:15px;margin-top:8px
 }
 select{background:#fff;color:#111}
 button{background:#f8c843;color:#111;font-weight:bold;cursor:pointer}
-.small{font-size:12px;color:#aabbd0;text-align:center;margin-top:12px}
-.error{color:#ffb4b4;text-align:center}
+.small{font-size:12px;color:#aabbd0;text-align:center;margin-top:10px}
 .footer{text-align:center;color:#8fa5bd;font-size:12px;margin-top:20px}
 @media(max-width:500px){
   body{padding:10px}
+  .header h1{font-size:22px}
   .team-name{font-size:14px}
   .score{font-size:22px}
 }
@@ -55,34 +63,38 @@ button{background:#f8c843;color:#111;font-weight:bold;cursor:pointer}
 <div class="container">
 
   <div class="header">
-    <div class="live-tag">● LIVE CRICKET</div>
-    <h1>🏏 CRICKET LIVE SCORE</h1>
-    <p>Live Matches • Upcoming Matches • Cricket Updates</p>
+    <div class="live-tag" id="badge">● INDIA & IPL LIVE</div>
+    <h1>🏏 INDIA & IPL LIVE SCORE</h1>
+    <p>सिर्फ भारत के इंटरनेशनल मैच और IPL लाइव स्कोर</p>
   </div>
 
   <div class="panel">
-    <label for="matchSelect">मैच चुनें:</label>
+    <label for="matchSelect">भारत / IPL मैच चुनें:</label>
     <select id="matchSelect">
       <option value="">मैच लोड हो रहे हैं...</option>
     </select>
-    <button onclick="loadMatches()">↻ स्कोर अपडेट करें</button>
+    <button onclick="loadMatches()">↻ अभी स्कोर अपडेट करें</button>
     <p class="small" id="updated">स्कोर लोड हो रहा है...</p>
   </div>
 
   <div class="panel">
-    <div class="match-title" id="matchName">मैच की जानकारी लोड हो रही है</div>
+    <div class="match-title" id="matchName">मैच लोड हो रहा है...</div>
     <div class="status" id="matchStatus">कृपया प्रतीक्षा करें...</div>
 
     <div class="score-area">
       <div class="team">
+        <img id="logo1" class="team-logo" alt="Team 1">
         <div class="team-name" id="team1">टीम 1</div>
         <div class="score" id="score1">--</div>
         <div class="overs" id="overs1"></div>
+        <div class="crr" id="crr1"></div>
       </div>
       <div class="team">
+        <img id="logo2" class="team-logo" alt="Team 2">
         <div class="team-name" id="team2">टीम 2</div>
         <div class="score" id="score2">--</div>
         <div class="overs" id="overs2"></div>
+        <div class="crr" id="crr2"></div>
       </div>
     </div>
 
@@ -94,56 +106,118 @@ button{background:#f8c843;color:#111;font-weight:bold;cursor:pointer}
   </div>
 
   <div class="panel">
-    <div class="match-title">मैच अपडेट</div>
+    <div class="match-title">मैच स्थिति (Live Status)</div>
     <p class="status" id="commentary">
-      API से उपलब्ध मैच की स्थिति यहाँ दिखाई देगी।
+      मैच की ताज़ा स्थिति यहाँ दिखाई देगी।
     </p>
     <p class="small">
-      यह उपलब्ध API status दिखाता है, ball-by-ball Hindi commentary नहीं।
+      ऑटो-अपडेट चालू है (API लिमिट बचाने के लिए नया डेटा हर 5 मिनट में सिंक होता है)।
     </p>
   </div>
 
   <div class="footer">
-    Cricket Live Scoreboard
+    India & IPL Cricket Live Scoreboard
   </div>
 </div>
 
 <script>
-const API_URL =
-"https://cricket-live-api.englishspoken652.workers.dev/?endpoint=currentMatches";
+const API_URL = "https://cricket-live-api.englishspoken652.workers.dev/?endpoint=currentMatches";
 
 let matches = [];
+let selectedMatchId = null;
+
+// Sirf India aur IPL matches filter karne ki list
+const ALLOWED_KEYWORDS = [
+  "india",
+  "ipl",
+  "indian premier league",
+  "chennai super kings", "csk",
+  "mumbai indians",
+  "royal challengers", "rcb",
+  "kolkata knight riders", "kkr",
+  "sunrisers hyderabad", "srh",
+  "delhi capitals",
+  "punjab kings", "pbks",
+  "rajasthan royals",
+  "lucknow super giants", "lsg",
+  "gujarat titans"
+];
+
+function isIndiaOrIPL(match) {
+  const text = (
+    (match.name || "") + " " +
+    (Array.isArray(match.teams) ? match.teams.join(" ") : "")
+  ).toLowerCase();
+
+  return ALLOWED_KEYWORDS.some(keyword => text.includes(keyword));
+}
+
+function isLiveMatch(match) {
+  return match.matchStarted === true && match.matchEnded === false;
+}
 
 function getTeams(match) {
-  if (Array.isArray(match.teams)) return match.teams;
+  if (Array.isArray(match.teams) && match.teams.length >= 2) return match.teams;
   if (typeof match.name === "string" && match.name.includes(" vs ")) {
     return match.name.split(" vs ").map(x => x.trim());
   }
   return ["Team 1", "Team 2"];
 }
 
+function getTeamLogo(match, teamName) {
+  if (!Array.isArray(match.teamInfo)) return "";
+  const info = match.teamInfo.find(t =>
+    String(t.name || "").toLowerCase() === String(teamName).toLowerCase()
+  );
+  return info && info.img ? info.img : "";
+}
+
+function calcCRR(runs, overs) {
+  const o = parseFloat(overs);
+  if (!o || o <= 0) return "";
+  const fullOvers = Math.floor(o);
+  const balls = Math.round((o - fullOvers) * 10);
+  const totalOvers = fullOvers + (balls / 6);
+  if (totalOvers <= 0) return "";
+  return "CRR: " + (runs / totalOvers).toFixed(2);
+}
+
 function getScoreForTeam(match, teamName) {
   const scores = Array.isArray(match.score) ? match.score : [];
+  const teamScores = scores.filter(s =>
+    String(s.inning || "").toLowerCase().includes(String(teamName).toLowerCase())
+  );
 
-  const found = scores.find(s => {
-    const inning = String(s.inning || "").toLowerCase();
-    return inning.includes(String(teamName).toLowerCase());
-  });
+  if (teamScores.length === 0) return { score: "--", overs: "", crr: "" };
 
-  if (!found) return { score: "--", overs: "" };
-
-  const runs = found.r ?? 0;
-  const wickets = found.w ?? 0;
-  const overs = found.o ?? "";
+  // Agar test match mein 2 innings hon to latest inning dikhayein
+  const latest = teamScores[teamScores.length - 1];
+  const runs = latest.r ?? 0;
+  const wickets = latest.w ?? 0;
+  const overs = latest.o ?? "";
 
   return {
     score: `${runs}/${wickets}`,
-    overs: overs !== "" ? `Overs: ${overs}` : ""
+    overs: overs !== "" ? `Overs: ${overs}` : "",
+    crr: overs !== "" ? calcCRR(runs, overs) : ""
   };
 }
 
 function showMatch(match) {
   if (!match) return;
+  selectedMatchId = match.id;
+
+  const badge = document.getElementById("badge");
+  if (isLiveMatch(match)) {
+    badge.textContent = "● LIVE MATCH CHALU HAI";
+    badge.className = "live-tag";
+  } else if (match.matchEnded) {
+    badge.textContent = "✔ MATCH SAMAPT (RESULT)";
+    badge.className = "live-tag ended";
+  } else {
+    badge.textContent = "⏳ UPCOMING MATCH";
+    badge.className = "live-tag upcoming";
+  }
 
   const teams = getTeams(match);
   const team1 = teams[0] || "Team 1";
@@ -152,11 +226,16 @@ function showMatch(match) {
   const s1 = getScoreForTeam(match, team1);
   const s2 = getScoreForTeam(match, team2);
 
-  document.getElementById("matchName").textContent =
-    match.name || `${team1} vs ${team2}`;
+  const logo1El = document.getElementById("logo1");
+  const logo2El = document.getElementById("logo2");
+  const l1 = getTeamLogo(match, team1);
+  const l2 = getTeamLogo(match, team2);
 
-  document.getElementById("matchStatus").textContent =
-    match.status || "मैच की स्थिति उपलब्ध नहीं है";
+  if (l1) { logo1El.src = l1; logo1El.style.display = "inline-block"; } else { logo1El.style.display = "none"; }
+  if (l2) { logo2El.src = l2; logo2El.style.display = "inline-block"; } else { logo2El.style.display = "none"; }
+
+  document.getElementById("matchName").textContent = match.name || `${team1} vs ${team2}`;
+  document.getElementById("matchStatus").textContent = match.status || "मैच की स्थिति उपलब्ध नहीं है";
 
   document.getElementById("team1").textContent = team1;
   document.getElementById("team2").textContent = team2;
@@ -164,58 +243,73 @@ function showMatch(match) {
   document.getElementById("score2").textContent = s2.score;
   document.getElementById("overs1").textContent = s1.overs;
   document.getElementById("overs2").textContent = s2.overs;
+  document.getElementById("crr1").textContent = s1.crr;
+  document.getElementById("crr2").textContent = s2.crr;
 
-  document.getElementById("matchType").textContent =
-    match.matchType ? `Format: ${match.matchType}` : "";
-
-  document.getElementById("venue").textContent =
-    match.venue ? `स्थान: ${match.venue}` : "";
-
-  document.getElementById("matchDate").textContent =
-    match.date ? `तारीख: ${match.date}` : "";
-
-  document.getElementById("commentary").textContent =
-    match.status || "इस मैच का अपडेट अभी उपलब्ध नहीं है।";
+  document.getElementById("matchType").textContent = match.matchType ? `Format: ${match.matchType.toUpperCase()}` : "";
+  document.getElementById("venue").textContent = match.venue ? `स्थान: ${match.venue}` : "";
+  document.getElementById("matchDate").textContent = match.date ? `तारीख: ${match.date}` : "";
+  document.getElementById("commentary").textContent = match.status || "अपडेट उपलब्ध नहीं है।";
 }
 
-function showError(message) {
-  document.getElementById("matchName").textContent = "मैच लोड नहीं हुआ";
+function showEmpty(message) {
+  document.getElementById("badge").textContent = "⏳ NO LIVE MATCH";
+  document.getElementById("badge").className = "live-tag upcoming";
+  document.getElementById("matchName").textContent = "अभी भारत या IPL का कोई लाइव मैच नहीं है";
   document.getElementById("matchStatus").textContent = message;
-  document.getElementById("commentary").textContent =
-    "कृपया कुछ देर बाद फिर कोशिश करें।";
+  document.getElementById("team1").textContent = "India / IPL";
+  document.getElementById("team2").textContent = "Opponent";
+  document.getElementById("score1").textContent = "--";
+  document.getElementById("score2").textContent = "--";
+  document.getElementById("overs1").textContent = "";
+  document.getElementById("overs2").textContent = "";
+  document.getElementById("crr1").textContent = "";
+  document.getElementById("crr2").textContent = "";
+  document.getElementById("logo1").style.display = "none";
+  document.getElementById("logo2").style.display = "none";
+  document.getElementById("commentary").textContent = "जैसे ही भारत या IPL का मैच शुरू होगा, स्कोर अपने आप यहाँ आ जाएगा।";
 }
 
 async function loadMatches() {
   const updated = document.getElementById("updated");
-  updated.textContent = "मैच डेटा लोड हो रहा है...";
+  updated.textContent = "स्कोर चेक हो रहा है...";
 
   try {
     const response = await fetch(API_URL);
     if (!response.ok) throw new Error("API connection error");
 
     const result = await response.json();
-
     if (!Array.isArray(result.data)) {
-      throw new Error(result.reason || result.message || "मैच डेटा उपलब्ध नहीं है");
+      throw new Error(result.reason || result.message || "डेटा उपलब्ध नहीं है");
     }
 
-    matches = result.data;
+    // 1. Sirf India aur IPL filter karein
+    let filtered = result.data.filter(isIndiaOrIPL);
+
+    // 2. LIVE matches ko sabse upar rakhein, fir upcoming, fir ended
+    filtered.sort((a, b) => {
+      const aLive = isLiveMatch(a) ? 0 : (!a.matchStarted ? 1 : 2);
+      const bLive = isLiveMatch(b) ? 0 : (!b.matchStarted ? 1 : 2);
+      return aLive - bLive;
+    });
+
+    matches = filtered;
 
     const selector = document.getElementById("matchSelect");
     selector.innerHTML = "";
 
     if (matches.length === 0) {
-      selector.innerHTML = '<option value="">अभी मैच उपलब्ध नहीं है</option>';
-      showError("अभी API में कोई मैच उपलब्ध नहीं है।");
-      updated.textContent = "डेटा अपडेट नहीं हुआ";
+      selector.innerHTML = '<option value="">अभी India / IPL का कोई मैच नहीं है</option>';
+      showEmpty("अभी API में भारत या IPL का कोई लाइव या हालिया मैच नहीं मिला।");
+      updated.textContent = "आखिरी चेक: " + new Date().toLocaleTimeString("hi-IN");
       return;
     }
 
     matches.forEach((match, index) => {
       const option = document.createElement("option");
       option.value = index;
-      option.textContent =
-        `${match.name || "Cricket Match"} — ${match.status || "Update unavailable"}`;
+      const tag = isLiveMatch(match) ? "🔴 LIVE: " : (match.matchEnded ? "✔ " : "⏳ ");
+      option.textContent = `${tag}${match.name || "Cricket Match"}`;
       selector.appendChild(option);
     });
 
@@ -224,23 +318,26 @@ async function loadMatches() {
       showMatch(selected);
     };
 
-    selector.value = "0";
-    showMatch(matches[0]);
+    // Pehle se chuna hua match ya sabse pehla LIVE match dikhayein
+    const existingIndex = matches.findIndex(m => m.id === selectedMatchId);
+    const activeIndex = existingIndex >= 0 ? existingIndex : 0;
 
-    updated.textContent =
-      "आखिरी अपडेट: " + new Date().toLocaleString("hi-IN");
+    selector.value = String(activeIndex);
+    showMatch(matches[activeIndex]);
+
+    updated.textContent = "आखिरी अपडेट: " + new Date().toLocaleTimeString("hi-IN");
 
   } catch (error) {
     console.error(error);
-    showError("डेटा नहीं मिल पाया। Worker URL या API response जाँचें।");
+    showEmpty("डेटा लोड करने में दिक्कत आई। कृपया थोड़ी देर बाद देखें।");
     updated.textContent = "अपडेट असफल";
   }
 }
 
 loadMatches();
 
-// API की free request limit बचाने के लिए 15 मिनट में एक बार refresh
-setInterval(loadMatches, 15 * 60 * 1000);
+// Har 30 second mein Worker se check karega (Cloudflare cache ke karan API limit surakshit rahegi)
+setInterval(loadMatches, 30 * 1000);
 </script>
 </body>
 </html>
