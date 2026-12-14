@@ -277,3 +277,50 @@
 
   renderChips();
 })();
+// Remote TV Audio Controls inside Admin Controller
+(function(){
+  const topBar = document.querySelector(".top-bar");
+  if(!topBar || typeof state === "undefined") return;
+
+  const box = document.createElement("div");
+  box.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px";
+  box.innerHTML = `
+    <button id="admTvAiBtn" style="background:#16a34a;font-size:12px;padding:9px;border-radius:10px">🎙️ TV AI Voice: ON</button>
+    <button id="admTvCrowdBtn" style="background:#0f2d52;border:1px solid #f8c843;color:#f8c843;font-size:12px;padding:9px;border-radius:10px">🏟️ TV Crowd: ON</button>
+  `;
+  topBar.insertAdjacentElement("afterend", box);
+
+  function refreshRemoteBtns(){
+    const aiOn = state.tvAiEnabled !== false;
+    const crOn = state.tvCrowdEnabled !== false;
+    const b1 = document.getElementById("admTvAiBtn");
+    const b2 = document.getElementById("admTvCrowdBtn");
+    if(b1){
+      b1.textContent = aiOn ? "🎙️ TV AI Voice: ON" : "🤫 TV AI Voice: OFF (My Mic)";
+      b1.style.background = aiOn ? "#16a34a" : "#475569";
+    }
+    if(b2){
+      b2.textContent = crOn ? "🏟️ TV Crowd: ON" : "🔇 TV Crowd: OFF";
+      b2.style.opacity = crOn ? "1" : "0.6";
+    }
+  }
+
+  document.getElementById("admTvAiBtn").onclick = () => {
+    state.tvAiEnabled = (state.tvAiEnabled === false);
+    refreshRemoteBtns();
+    if(typeof syncToServer === "function") syncToServer();
+  };
+
+  document.getElementById("admTvCrowdBtn").onclick = () => {
+    state.tvCrowdEnabled = (state.tvCrowdEnabled === false);
+    refreshRemoteBtns();
+    if(typeof syncToServer === "function") syncToServer();
+  };
+
+  const prevR = window.render;
+  window.render = function(){
+    if(typeof prevR === "function") prevR();
+    refreshRemoteBtns();
+  };
+  refreshRemoteBtns();
+})();
